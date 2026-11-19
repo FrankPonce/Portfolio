@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Findings: up to 68.4 percent more traffic acceleration than benchmark heuristics; more crews do not guarantee better traffic; a shorter repair period is a poor measure of efficiency">
+  <rect width="1200" height="420" fill="#050505"/>
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif">
+    <rect x="50" y="50" width="520" height="320" fill="#0d0d0d" stroke="#910011" stroke-width="2"/>
+    <text x="80" y="100" fill="#8c8c8c" font-size="15" font-weight="700" letter-spacing="2.5">VS. BENCHMARK HEURISTICS</text>
+    <text x="80" y="210" fill="#f2f2f2" font-size="96" font-weight="700">+68.4%</text>
+    <text x="80" y="260" fill="#a6a6a6" font-size="20">more post-disaster traffic acceleration,</text>
+    <text x="80" y="290" fill="#a6a6a6" font-size="20">at best, than centrality and flow rankings</text>
+    <rect x="630" y="50" width="520" height="150" fill="#0d0d0d" stroke="#3a3a3a"/>
+    <text x="660" y="100" fill="#8c8c8c" font-size="15" font-weight="700" letter-spacing="2.5">SURPRISE #1</text>
+    <text x="660" y="145" fill="#f2f2f2" font-size="24" font-weight="700">More crews ≠ better traffic</text>
+    <text x="660" y="176" fill="#a6a6a6" font-size="17">during the response period</text>
+    <rect x="630" y="220" width="520" height="150" fill="#0d0d0d" stroke="#3a3a3a"/>
+    <text x="660" y="270" fill="#8c8c8c" font-size="15" font-weight="700" letter-spacing="2.5">SURPRISE #2</text>
+    <text x="660" y="315" fill="#f2f2f2" font-size="24" font-weight="700">A shorter repair period is a</text>
+    <text x="660" y="346" fill="#f2f2f2" font-size="24" font-weight="700">poor measure of efficiency</text>
+  </g>
+</svg>

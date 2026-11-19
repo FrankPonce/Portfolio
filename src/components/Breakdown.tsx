@@ -44,18 +44,15 @@ function Item({ item, index, defaultOpen, centered }: { item: BreakdownItem; ind
             {item.details && (
               <p className="text-pretty font-normal font-pf-body text-[12px] text-pf-text-subtle leading-[14px]">{item.details}</p>
             )}
+            {item.image && !item.workflow && (
+              <div className="w-full overflow-hidden border border-pf-border bg-black">
+                <img alt="" className="block h-auto max-h-[420px] w-full object-contain" decoding="async" loading="lazy" src={item.image} />
+              </div>
+            )}
             {item.workflow ? (
               <N8nWorkflow src={item.workflow} title={item.title} outcome={item.outcome} />
-            ) : item.outcome ? (
-              <OutcomeCard outcome={item.outcome} title={item.title} rounded="rounded-pf-md" />
             ) : (
-              item.image && (
-                <div className="flex w-full flex-col overflow-hidden rounded-pf-md border border-pf-border">
-                  <div className="relative flex aspect-video w-full items-center justify-center overflow-hidden bg-pf-surface-muted">
-                    <img alt="" decoding="async" loading="lazy" className="absolute inset-0 size-full object-cover" src={item.image} />
-                  </div>
-                </div>
-              )
+              item.outcome && <OutcomeCard outcome={item.outcome} title={item.title} rounded="rounded-pf-md" />
             )}
           </div>
         </div>
@@ -66,7 +63,7 @@ function Item({ item, index, defaultOpen, centered }: { item: BreakdownItem; ind
 
 export function Breakdown({ items }: { items: BreakdownItem[] }) {
   return (
-    <div className="grid w-full grid-cols-1 items-start gap-6 md:grid-cols-2">
+    <div className="grid w-full grid-cols-1 items-stretch gap-6 md:grid-cols-2">
       {items.map((item, i) => (
         <Item
           key={item.title}

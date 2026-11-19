@@ -69,9 +69,9 @@ export function ProjectPage({ project: p }: { project: Project }) {
 
       {/* Overview */}
       <section className={sectionCls}>
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6">
+        <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 gap-6 md:grid-cols-[minmax(0,15rem)_minmax(0,1fr)] md:gap-16">
           <h2 className={h2}>Overview</h2>
-          <p className={`${body} max-w-[78ch]`}>{p.overview ?? p.description}</p>
+          <p className="whitespace-pre-line font-pf-display text-[17px] text-pf-text leading-7">{p.overview ?? p.description}</p>
         </div>
       </section>
 

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Energy measurement: a smart plug measures the whole machine, Kepler reads energy per pod on a k3s cluster running Online Boutique, and the main metric is joules per request served">
+  <rect width="1200" height="420" fill="#050a07"/>
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif">
+    <text x="50" y="60" fill="#8fb39f" font-size="15" font-weight="700" letter-spacing="2.5">MEASURED ENERGY, NOT ONLY ESTIMATES</text>
+    <rect x="50" y="90" width="520" height="280" fill="#0a1a12" stroke="#1f3d2c"/>
+    <text x="74" y="128" fill="#eaf5ee" font-size="20" font-weight="700">Workstation</text>
+    <text x="74" y="154" fill="#a9c4b4" font-size="15">Xeon W7-2495X · RTX 4000 Ada 20 GB</text>
+    <rect x="74" y="178" width="472" height="170" fill="#050a07" stroke="#2f6b4c" stroke-dasharray="6 6"/>
+    <text x="94" y="208" fill="#8fb39f" font-size="14" font-weight="700" letter-spacing="2">K3S CLUSTER · ONLINE BOUTIQUE</text>
+    <g font-size="14" font-weight="600" fill="#eaf5ee">
+      <rect x="94" y="226" width="96" height="34" fill="#0a1a12" stroke="#3ddc97"/><text x="110" y="248">frontend</text>
+      <rect x="202" y="226" width="70" height="34" fill="#0a1a12" stroke="#3ddc97"/><text x="218" y="248">cart</text>
+      <rect x="284" y="226" width="96" height="34" fill="#0a1a12" stroke="#3ddc97"/><text x="300" y="248">checkout</text>
+      <rect x="392" y="226" width="96" height="34" fill="#0a1a12" stroke="#3ddc97"/><text x="408" y="248">shipping</text>
+    </g>
+    <text x="94" y="296" fill="#a9c4b4" font-size="15">Kepler: energy per pod (estimated)</text>
+    <text x="94" y="322" fill="#a9c4b4" font-size="15">cAdvisor + Prometheus: CPU, memory, network</text>
+    <rect x="630" y="90" width="520" height="120" fill="#0a1a12" stroke="#f0b429" stroke-width="2"/>
+    <text x="654" y="130" fill="#eaf5ee" font-size="20" font-weight="700">Smart plug on the whole machine</text>
+    <text x="654" y="160" fill="#a9c4b4" font-size="15">measured ground truth for every run</text>
+    <rect x="630" y="240" width="520" height="130" fill="#14040a" stroke="#910011" stroke-width="2"/>
+    <text x="654" y="276" fill="#8fb39f" font-size="14" font-weight="700" letter-spacing="2">MAIN METRIC</text>
+    <text x="654" y="316" fill="#eaf5ee" font-size="26" font-weight="700">joules ÷ requests served</text>
+    <text x="654" y="346" fill="#a9c4b4" font-size="15">same workload as the baseline, repeated runs</text>
+  </g>
+</svg>

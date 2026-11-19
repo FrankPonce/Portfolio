@@ -332,16 +332,16 @@ body {
  */
 @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
   .pf-reveal {
-    transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
-    transition-delay: calc(var(--pf-i, 0) * 110ms);
+    transition: transform 0.72s cubic-bezier(0.2, 0.75, 0.2, 1);
+    transition-delay: calc(var(--pf-i, 0) * 88ms);
   }
   .pf-reveal:not([data-in]) {
     transform: translateY(44px);
   }
   /* crisp red outline while it's a wireframe, settling to grey once the content is in */
   .pf-reveal .pf-cut-ring::before {
-    transition: background-color 0.6s ease;
-    transition-delay: calc(var(--pf-i, 0) * 110ms + 0.55s);
+    transition: background-color 0.48s ease;
+    transition-delay: calc(var(--pf-i, 0) * 88ms + 0.44s);
   }
   .pf-reveal:not([data-in]) .pf-cut-ring::before {
     background: #910011;
@@ -349,9 +349,9 @@ body {
   /* the content itself comes into focus */
   .pf-reveal .pf-reveal-content {
     transition:
-      opacity 0.7s ease,
-      filter 0.8s ease;
-    transition-delay: calc(var(--pf-i, 0) * 110ms + 0.35s);
+      opacity 0.56s ease,
+      filter 0.64s ease;
+    transition-delay: calc(var(--pf-i, 0) * 88ms + 0.28s);
   }
   .pf-reveal:not([data-in]) .pf-reveal-content {
     opacity: 0;

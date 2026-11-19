@@ -375,6 +375,7 @@ export const projects: Project[] = [
       {
         title: "Transaction: a deal no model can talk its way around",
         summary: "A housing company's arbiter admits only signed, tested agents and schedules charging deterministically.",
+        image: "/images/gallery/trust-koivurinne-load.webp",
         details:
           "Residents' agents send sealed charging requests. The arbiter refuses any network with an outright failed test, whatever its average, then schedules earliest-deadline-first into the cheapest 15-minute slots under the shared 22 kW limit, using real Nord Pool prices, and returns a signed plan anyone can check.",
         outcome: { url: "https://github.com/FrankPonce/taloyhtio-charging", label: "taloyhtio-charging repo" },
@@ -722,12 +723,14 @@ export const projects: Project[] = [
       {
         title: "Market Scout: an agent that plans its own research",
         summary: "Turns \"oat milk, Finland\" into research questions, then picks which tool to call next.",
+        image: "/images/projects/market-scout-flow.svg",
         details:
           "Structured price, brand and trend data comes first, then web search. A successful call becomes numbered evidence (E1, E2, …); a failure goes back to the agent so it can adapt instead of crashing.",
       },
       {
         title: "Nothing printed unchecked",
         summary: "A critique step and a judge model check every claim against its cited evidence.",
+        image: "/images/projects/market-scout-banner.svg",
         details:
           "Unsupported claims send the draft back for one rewrite. The final brief has a summary, findings, risks, recommendations and open questions, printed as a page from a vintage trade catalogue.",
       },
@@ -802,35 +805,32 @@ export const projects: Project[] = [
       label: "Reliability Engineering & System Safety",
       image: "/images/projects/ress-journal-cover.webp",
     },
-    figure: {
-      src: "/images/projects/tarm-flow.svg",
-      title: "How TARM works",
-      alt: "Flowchart: a damaged road network feeds a reinforcement learning agent that picks which roads to restore; a day-to-day traffic simulation returns traffic acceleration as the reward; the result is a restoration policy up to 68.4% better than benchmark heuristics.",
-      caption:
-        "The agent only decides what to repair. Whether that helps is measured in a separate learning environment that simulates how traffic settles day by day, which is what lets the model capture travelers adapting.",
-    },
     breakdown: [
       {
         title: "Why it's hard",
         summary: "Few crews, uncertain repair times and travelers who adapt day by day.",
+        image: "/images/projects/rl-challenges.svg",
         details:
           "Three things make restoration planning messy: crews are scarce, damage data is incomplete so repair times are uncertain, and every reopened road shifts traffic as people slowly change routes. That calls for a method that is stochastic, sequential (decisions are staged as crews free up) and model-free, which rules out a single classic optimisation model.",
       },
       {
         title: "The method",
         summary: "An RL agent on a Markov decision process, with traffic simulated in its environment.",
+        image: "/images/projects/tarm-flow.svg",
         details:
           "At each stage the agent picks a subset of the still-damaged roads for the available crews; the next stage begins once they're restored. Its learning environment runs an optimization-based day-to-day traffic simulation and returns how much the decision sped up post-disaster traffic, which is the reward the agent learns to maximise.",
       },
       {
         title: "The test",
         summary: "Sioux Falls road network, tornado scenarios from historical data, two benchmarks.",
+        image: "/images/projects/road-restoration.webp",
         details:
           "We compared TARM with a flow-unaware ranking by betweenness centrality and a flow-aware heuristic that prioritises roads by traffic flow, across different disruptions and crew levels, and varied how quickly news of each repair reaches travelers.",
       },
       {
         title: "What we found",
         summary: "Up to 68.4 % more traffic acceleration, and faster repairs aren't always better.",
+        image: "/images/projects/rl-findings.svg",
         details:
           "TARM beat both benchmarks in every test instance, by up to 68.4 %. Travelers' route choices and how fast repair information spreads both change the optimal policy. Adding crews to finish sooner didn't necessarily help traffic during the response period, so the length of the restoration period, a common efficiency measure in earlier studies, turns out to be a poor one.",
       },
@@ -863,18 +863,21 @@ export const projects: Project[] = [
       {
         title: "RQ1 · Detection",
         summary: "How well do LLM agents detect architectural bad smells from runtime monitoring data?",
+        image: "/images/projects/green-pipeline.svg",
         details:
           "We first detect the smells by hand on Online Boutique, using metrics and a call graph built from traces, to create ground truth. The detection agent then works from a condensed summary of the same runtime data, scored on precision, recall and MCC.",
       },
       {
         title: "RQ2 · Refactoring",
         summary: "Can LLM agents apply green refactoring tactics without breaking the system?",
+        image: "/images/projects/green-refactoring-banner.svg",
         details:
           "The refactoring agent applies each tactic's prescribed response. A change only counts if the system still builds, regression tests pass, API contracts are kept and the smell is gone, with a human approving every change. Open-weight models (Qwen, Gemma, Devstral) run locally with Ollama on a 20 GB GPU.",
       },
       {
         title: "RQ3 · Energy impact",
         summary: "Does agent-refactored code actually use less energy under the same workload?",
+        image: "/images/projects/green-measure.svg",
         details:
           "The refactored system runs the same workloads as the pre-refactoring baseline, repeated, and we compare energy per request, CPU, latency and throughput, and how closely the agents' choices match expert manual refactoring.",
       },
@@ -882,6 +885,36 @@ export const projects: Project[] = [
   },
   {
     slug: "stray-club",
+    breakdown: [
+      {
+        title: "The shop",
+        summary: "Filter by fit and garment type, and quick-add from a size picker on each card.",
+        image: "/images/gallery/stray-shop.webp",
+        details:
+          "The bag drawer survives page changes thanks to in-place navigation, so the record player keeps playing while you browse.",
+      },
+      {
+        title: "Product pages",
+        summary: "A gallery with thumbnails, swipe on phones, click-to-zoom and collapsible details.",
+        image: "/images/gallery/stray-product.webp",
+        details:
+          "The product art shown is placeholder drawings generated in code until the real prints are finished.",
+      },
+      {
+        title: "A size guide people actually use",
+        summary: "Hand-drawn measuring diagrams and a cm / inches switch in a drawer.",
+        image: "/images/gallery/stray-size-guide.webp",
+        details:
+          "It opens as a drawer from every product page, so checking the fit never means leaving the product.",
+      },
+      {
+        title: "Checkout that places the order itself",
+        summary: "Prices checked on the server, a live delivery quote, Stripe Checkout, then a signed webhook places the print order.",
+        image: "/images/gallery/stray-bag.webp",
+        details:
+          "The visitor's country is guessed at the edge without storing their IP, local-currency estimates come from the European Central Bank's daily rates, and Stripe charges the exact local amount.",
+      },
+    ],
     title: "Stray Club: A Print-on-Demand Clothing Store Built From Scratch",
     shortTitle: "Stray Club",
     category: "ventures",
@@ -906,6 +939,15 @@ export const projects: Project[] = [
   },
   {
     slug: "taloksi",
+    breakdown: [
+      {
+        title: "The cast",
+        summary: "Seventeen characters, each with their own voice and topics, host the lessons and react to your answers.",
+        image: "/images/gallery/taloksi-cast.svg",
+        details:
+          "Every portrait is drawn in code rather than from image files, with six expressions, a signature prop and a name tag each. The pictures in the README are rendered from the same components the app uses.",
+      },
+    ],
     title: "Taloksi: A Finnish Course for People Settling in Finland",
     shortTitle: "Taloksi",
     category: "ventures",
@@ -929,6 +971,36 @@ export const projects: Project[] = [
   },
   {
     slug: "gradient-course",
+    breakdown: [
+      {
+        title: "Ten training programs",
+        summary: "Each track is a program of weeks and sessions: learn, drill, problem, PR attempt and a closing test.",
+        image: "/images/gallery/gradient-track.webp",
+        details:
+          "All ten tracks are built from the same lessons, questions, generators and cases: 370 sessions in total, from Big-O to agentic AI.",
+      },
+      {
+        title: "Lessons with live diagrams",
+        summary: "141 lessons, each teaching exactly one skill, many with an interactive diagram.",
+        image: "/images/gallery/gradient-lesson.webp",
+        details:
+          "37 hands-on diagrams cover things like gradient descent, ROC thresholds, self-attention, A/B test power and SQL joins, plus 18 step-through algorithm visualizers.",
+      },
+      {
+        title: "Mock tests",
+        summary: "34 timed one-hour tests, scored on a difficulty-weighted 200–800 scale.",
+        image: "/images/gallery/gradient-tests.webp",
+        details:
+          "No feedback until you submit, then a full review with explanations. Every answer also updates the per-skill ability estimate that decides what you practise next.",
+      },
+      {
+        title: "Coding in the browser",
+        summary: "65 problems in Python, JavaScript or real SQLite, with hints and solutions.",
+        image: "/images/gallery/gradient-code.webp",
+        details:
+          "Python runs through Pyodide and JavaScript in a Web Worker, so there's no backend at all. Submissions feed the same skill mastery as the quizzes.",
+      },
+    ],
     title: "GRADIENT: An Adaptive AI, Data and Engineering Course",
     shortTitle: "GRADIENT",
     category: "ventures",

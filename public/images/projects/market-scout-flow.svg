@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-label="Market Scout workflow: plan research questions, the agent picks tools and adapts on failure, then write, critique and judge before printing">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#bdbdbd"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" fill="#910011"/></marker>
+  </defs>
+  <rect width="1200" height="560" fill="#050505"/>
+  <g font-family="'Segoe UI', Inter, Arial, sans-serif">
+    <text x="60" y="64" fill="#8c8c8c" font-size="15" font-weight="700" letter-spacing="2.5">RESEARCH LOOP · THE AGENT DECIDES EACH STEP</text>
+    <g fill="#0d0d0d" stroke="#3a3a3a"><rect x="60" y="90" width="230" height="120"/><rect x="380" y="90" width="260" height="120"/><rect x="730" y="90" width="410" height="120"/></g>
+    <text x="80" y="135" fill="#f2f2f2" font-size="22" font-weight="700">Category + country</text>
+    <text x="80" y="168" fill="#a6a6a6" font-size="16">"oat milk, Finland"</text>
+    <text x="400" y="135" fill="#f2f2f2" font-size="22" font-weight="700">Plan</text>
+    <text x="400" y="168" fill="#a6a6a6" font-size="16">3–5 research questions</text>
+    <text x="750" y="135" fill="#f2f2f2" font-size="22" font-weight="700">Research ⇄ Tools</text>
+    <text x="750" y="168" fill="#a6a6a6" font-size="16">prices · brands · trends · web. Failures go back</text>
+    <text x="750" y="192" fill="#a6a6a6" font-size="16">to the agent; successes become evidence E1, E2…</text>
+    <path d="M290 150H372" stroke="#bdbdbd" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M640 150H722" stroke="#bdbdbd" stroke-width="2.5" marker-end="url(#a)"/>
+
+    <text x="60" y="290" fill="#8c8c8c" font-size="15" font-weight="700" letter-spacing="2.5">WRITE AND CHECK · NOTHING PRINTED UNCHECKED</text>
+    <g fill="#0d0d0d" stroke="#3a3a3a"><rect x="60" y="316" width="230" height="110"/><rect x="380" y="316" width="230" height="110"/><rect x="700" y="316" width="230" height="110"/></g>
+    <rect x="1000" y="316" width="140" height="110" fill="#14040a" stroke="#910011" stroke-width="2"/>
+    <text x="80" y="360" fill="#f2f2f2" font-size="22" font-weight="700">Write</text>
+    <text x="80" y="392" fill="#a6a6a6" font-size="16">footnoted brief</text>
+    <text x="400" y="360" fill="#f2f2f2" font-size="22" font-weight="700">Critique</text>
+    <text x="400" y="392" fill="#a6a6a6" font-size="16">every claim cited?</text>
+    <text x="720" y="360" fill="#f2f2f2" font-size="22" font-weight="700">Judge</text>
+    <text x="720" y="392" fill="#a6a6a6" font-size="16">claim matches source?</text>
+    <text x="1020" y="360" fill="#f2f2f2" font-size="22" font-weight="700">Print</text>
+    <text x="1020" y="392" fill="#a6a6a6" font-size="16">catalogue</text>
+    <path d="M935 210 C935 262, 175 256, 175 308" fill="none" stroke="#bdbdbd" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M290 371H372" stroke="#bdbdbd" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M610 371H692" stroke="#bdbdbd" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M930 371H992" stroke="#bdbdbd" stroke-width="2.5" marker-end="url(#a)"/>
+    <path d="M495 426 C495 482, 175 482, 175 434" fill="none" stroke="#910011" stroke-width="2.5" marker-end="url(#r)"/>
+    <text x="270" y="494" fill="#c9c9c9" font-size="15">no → rewrite</text>
+    <path d="M815 426 C815 530, 175 530, 175 434" fill="none" stroke="#910011" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#r)"/>
+    <text x="560" y="540" fill="#c9c9c9" font-size="15">unsupported → rewrite once</text>
+  </g>
+</svg>
