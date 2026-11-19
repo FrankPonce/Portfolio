@@ -20,7 +20,15 @@ export function ProjectPage({ project: p }: { project: Project }) {
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="px-4 py-8 md:px-16">
+      <section className="relative overflow-hidden px-4 py-8 md:px-16 md:pb-14">
+        {/* The project's banner sits darkened behind the title, fading into the page below. */}
+        {p.heroImage && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+            <img alt="" className="size-full scale-110 object-cover opacity-60 blur-[12px]" fetchPriority="high" src={p.cardImage ?? p.heroImage} />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_70%_at_50%_55%,color-mix(in_srgb,var(--pf-canvas)_88%,transparent)_0%,color-mix(in_srgb,var(--pf-canvas)_62%,transparent)_70%,color-mix(in_srgb,var(--pf-canvas)_45%,transparent)_100%)]" />
+            <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-b from-transparent to-pf-canvas" />
+          </div>
+        )}
         <div className="relative mx-auto flex w-full max-w-[1280px] flex-col gap-6 md:gap-12">
           <div className="relative flex flex-col gap-3 md:min-h-10 md:flex-row md:items-center">
             <Link className={`${btnBase} ${btnOutline} ${btnMd} relative z-10 w-fit shrink-0`} href="/#works">
@@ -29,7 +37,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
             </Link>
             {meta.length > 0 && (
               <div className="flex justify-center md:pointer-events-none md:absolute md:inset-0 md:items-center md:justify-center">
-                <p className="font-pf-display text-base text-pf-link leading-5">{meta.join(" · ")}</p>
+                <p className="font-pf-display text-base text-pf-text-muted leading-5">{meta.join(" · ")}</p>
               </div>
             )}
           </div>
@@ -61,19 +69,9 @@ export function ProjectPage({ project: p }: { project: Project }) {
 
       {/* Overview */}
       <section className={sectionCls}>
-        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6 md:flex-row md:items-center md:gap-6">
-          <div className="flex min-w-0 flex-1 flex-col gap-8">
-            <h2 className={h2}>Overview</h2>
-            <p className={body}>{p.overview ?? p.description}</p>
-          </div>
-          {p.heroImage && (
-            <div className="relative min-w-0 flex-1">
-              <div className="relative w-full overflow-hidden bg-pf-surface-muted">
-                <img alt={p.title} className="block h-auto w-full object-contain" src={p.heroImage} />
-                <div aria-hidden="true" className="absolute inset-0 bg-[image:var(--pf-noir-image-scrim)]" />
-              </div>
-            </div>
-          )}
+        <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-6">
+          <h2 className={h2}>Overview</h2>
+          <p className={`${body} max-w-[78ch]`}>{p.overview ?? p.description}</p>
         </div>
       </section>
 
