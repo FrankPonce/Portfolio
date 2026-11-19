@@ -33,10 +33,54 @@ export type BreakdownItem = {
   workflow?: string;
 };
 
+export type ProjectCategory = "agents" | "data" | "research" | "ventures";
+
+/** Sections of the work grid, in display order. */
+export const projectCategories: { id: ProjectCategory; title: string; blurb: string }[] = [
+  {
+    id: "data",
+    title: "Data, forecasting & analytics",
+    blurb: "Pipelines, models and dashboards that turn messy data into decisions people can trust.",
+  },
+  {
+    id: "agents",
+    title: "AI agents & automation",
+    blurb: "Agents that research, test and act on their own, built with checks on what they actually do.",
+  },
+  {
+    id: "research",
+    title: "Research",
+    blurb: "Published and ongoing academic work on reinforcement learning and LLM agents.",
+  },
+  {
+    id: "ventures",
+    title: "Products & ventures",
+    blurb: "Things I'm building to put in front of real users: a store, an app and a course.",
+  },
+];
+
 export type Project = {
   /** URL of the project page: /work/<slug> */
   slug: string;
   title: string;
+  /** Short name used on the grid card (falls back to title). */
+  shortTitle?: string;
+  /** Which section of the work grid it sits in. */
+  category: ProjectCategory;
+  /** Public source code, shown as a "Repo" button on the card and the project page. */
+  repo?: { url: string; label?: string };
+  /** Competition or programme the project was entered in, shown as a button (e.g. a Devpost page). */
+  entry?: { url: string; label: string };
+  /** Live product or demo, shown as a button on the card and the project page. */
+  live?: { url: string; label?: string };
+  /** Status chip on the card banner, e.g. "Live", "Ongoing", "Published". */
+  status?: string;
+  /** Tucked under "Show more" in its grid area (still has its own page). */
+  archived?: boolean;
+  /** Up to three headline numbers shown on the card. */
+  highlights?: { value: string; label: string }[];
+  /** "contain" for very wide banners that shouldn't be cropped on the card. */
+  bannerFit?: "cover" | "contain";
   description: string;
   company?: { name: string; logo?: string };
   /** Display date, e.g. "Aug 2026". */
@@ -49,6 +93,8 @@ export type Project = {
   heroImage?: string;
   /** Card background on the home page, when the hero has text that would clash with the card's. */
   cardImage?: string;
+  /** LinkedIn "embed" URL of a post about the project (from the post's Embed option). */
+  linkedinPost?: string;
   /** Full-width diagram shown under the results, e.g. a method flowchart. */
   figure?: { src: string; alt: string; title: string; caption?: string };
   /** Overview text on the project page (falls back to description). */
@@ -95,22 +141,22 @@ export type Dashboard = {
 export const profile = {
   name: "Frank Ponce",
   role: "AI & Data Strategy",
-  headline: "Using data and AI to drive smarter business strategy",
+  headline: "Building AI agents and data products that turn messy data into decisions",
   intro:
-    "Data science master's student (Erasmus Mundus EDISS) who builds AI agents, analytics and dashboards that turn raw data into business insight and strategic decisions.",
-  bio: "I'm Frank, a data science master's student in the Erasmus Mundus EDISS programme at Åbo Akademi University in Finland, with a BS in Computer Science (Magna Cum Laude) from FIU. I want to help organizations use data and AI to make better strategic decisions: spotting market shifts earlier, understanding competitors, and rethinking how teams work with AI. So far I've won Turku Energia's forecasting challenge at Since AI 2026 (top 5 overall), built n8n AI agents that turned retail and competitor data into a live category-intelligence dashboard for Wayfair, evaluated conversational and multimodal AI models in English and Spanish at Invisible Technologies and Outlier, and published research on reinforcement learning for post-disaster road restoration. I care about AI that is accurate, explainable and tied to real business outcomes.",
+    "Data science master's student (Erasmus Mundus EDISS) who builds AI agents, data pipelines and dashboards, tests them properly, and ties them to real business decisions.",
+  bio: "I'm Frank, a data science master's student in the Erasmus Mundus EDISS programme at Åbo Akademi University in Finland, with a BS in Computer Science (Magna Cum Laude) from FIU. I build AI agents, data pipelines and dashboards, and I care about the part most demos skip: measuring whether they're right.\n\nSo far I've won Turku Energia's forecasting challenge at Since AI 2026 (top 5 overall), built AI agents for market and competitor intelligence for Wayfair and rebuilt them as Market Scout, built a trust layer that crash-tests and signs AI agents on the open agentic web, and evaluated conversational and multimodal AI models at Invisible Technologies and Outlier.\n\nOn the research side, I've published on reinforcement learning for post-disaster road restoration and I'm now working with the University of L'Aquila on LLM agents for energy-aware software refactoring. I want to help organisations use data and AI to make better decisions: spotting market shifts earlier, understanding competitors and rethinking how teams work with AI.",
   worksIntro:
-    "Projects where data and AI meet business decisions: agents for market and competitor intelligence, document automation, BI dashboards and research, each with the real deliverables embedded so you can explore them right here.",
+    "Grouped by area, with the key numbers, the code and the live version on every card. Click a card for the full case study, with the real deliverables embedded.",
 
   /** Little pill above the headline. Set to undefined to hide it. */
   badge: { label: "🏆 Winner, Turku Energia challenge at Since AI 2026" } as
     | { label: string; logo?: string }
     | undefined,
 
-  heroBackground: "/images/hero-bg.png",
+  heroBackground: "/images/hero-bg.webp",
   /** Transparent cut-out (made from home-hero.png) shown over the red brush strokes. */
-  heroPortrait: "/images/hero-cutout.png",
-  profilePicture: "/images/profile.png",
+  heroPortrait: "/images/hero-cutout.webp",
+  profilePicture: "/images/fp-logo.webp",
 
   primaryAction: { label: "View my work", href: "/#works" },
   secondaryAction: { label: "Message Me", href: "mailto:Frank.MediavillaPonce@abo.fi" },
@@ -131,14 +177,14 @@ export const profile = {
     {
       title: "Pfizer: AI document intelligence for pharmaceutical PDFs",
       subtitle: "Externship via Extern · In progress",
-      logo: "/images/logos/pfizer.png",
+      logo: "/images/logos/pfizer.webp",
       description:
         "Prototyping an AI pipeline that turns scanned pharmaceutical vendor documents into structured, searchable data with OCR, LLMs and retrieval-augmented generation.",
     },
     {
       title: "Wayfair: AI agents for category intelligence",
       subtitle: "Externship via Extern · Completed Aug 2026",
-      logo: "/images/logos/wayfair.png",
+      logo: "/images/logos/wayfair.webp",
       description:
         "Built four n8n AI agents for area-rug trend and competitor intelligence across Amazon, Walmart and Wayfair, feeding a live category-intelligence dashboard.",
     },
@@ -147,13 +193,22 @@ export const profile = {
   /** `logo` is optional; `description` shows under the title. */
   experience: [
     {
+      title: "Founder",
+      company: "Stray Club",
+      kind: "founder",
+      dates: "2026 - Present",
+      logo: "/images/logos/stray-club.webp",
+      description:
+        "Running an alt, emo and y2k print-on-demand clothing label from Turku on my own: brand and product design, the store's code, AI-assisted automation from checkout to print order, marketing and the newsletter, pricing and accounting across 45 delivery countries, and customer support.",
+    },
+    {
       title: "Data Scientist (Virtual Work Experience)",
       company: "CadetX",
       kind: "internship",
       dates: "In progress",
-      logo: "/images/logos/cadetx.png",
+      logo: "/images/logos/cadetx.webp",
       description:
-        "Building a hiring-intelligence pipeline from Google, OpenAI, NVIDIA and Anthropic job postings, running all four Scrum roles solo. Six of twelve sprints done: compliant collectors, an NLP pipeline over 8,000+ postings, a 212-skill taxonomy, multi-year hiring trends and a competitor comparison, with demand forecasting next.",
+        "Building a hiring-intelligence pipeline from Google, OpenAI, NVIDIA and Anthropic job postings, running all four Scrum roles solo. Eleven of twelve sprints done: compliant collectors, an NLP pipeline over 8,000+ postings, a 212-skill taxonomy, hiring trends, demand forecasts, similarity scoring and SIGNALS, a live console refreshed twice a week.",
     },
     {
       title: "AI Training Specialist",
@@ -169,7 +224,7 @@ export const profile = {
       company: "Invisible Technologies",
       kind: "freelance",
       dates: "May 2026 - Aug 2026",
-      logo: "/images/logos/invisible.png",
+      logo: "/images/logos/invisible.webp",
       description:
         "Evaluated conversational AI agents on comprehension, response quality, task completion and adherence to business rules. Audited JSON tool-call outputs to catch hallucinations, parameter errors and workflow failures, and produced labeled training data and feedback to make the models more reliable.",
     },
@@ -178,7 +233,7 @@ export const profile = {
       company: "StartupFIU",
       kind: "internship",
       dates: "Jan 2024 - May 2024",
-      logo: "/images/logos/startupfiu.png",
+      logo: "/images/logos/startupfiu.webp",
       description:
         "Analyzed and feature-engineered demographic and event-attendance data with Pandas and Excel, applied NLP models to text data, and presented insights on growing community engagement.",
     },
@@ -187,7 +242,7 @@ export const profile = {
       company: "CDR Companies",
       kind: "internship",
       dates: "Aug 2023 - Dec 2023",
-      logo: "/images/logos/cdr.png",
+      logo: "/images/logos/cdr.webp",
       description:
         "Developed and tested features on the CDR Health Salesforce platform through Jira tickets, analyzed database objects and visualized them in Tableau, and built a dashboard component that made inserting records into the SQL database simpler.",
     },
@@ -196,7 +251,7 @@ export const profile = {
     company: string;
     dates: string;
     /** Which Experience subsection it appears under. */
-    kind: "freelance" | "internship";
+    kind: "founder" | "freelance" | "internship";
     logo?: string;
     description?: string;
   }[],
@@ -206,7 +261,7 @@ export const profile = {
       title: "CS Teacher Volunteer",
       company: "Wesley Matthews Elementary School",
       dates: "Aug 2024 - Dec 2024",
-      logo: "/images/logos/wesley-matthews.png",
+      logo: "/images/logos/wesley-matthews.webp",
       description:
         "Taught elementary students the fundamentals of programming through interactive Scratch projects, breaking technical ideas down into simple, hands-on lessons.",
     },
@@ -217,7 +272,7 @@ export const profile = {
       school: "EDISS | Erasmus Mundus Joint Master Degree",
       degree: "Engineering of Data-intensive Intelligent Software Systems",
       year: "2028",
-      logo: "/images/logos/ediss.png",
+      logo: "/images/logos/ediss.webp",
       description:
         "A two-year joint master's run by Åbo Akademi University (Finland), the University of the Balearic Islands (Spain), the University of L'Aquila (Italy) and Mälardalen University (Sweden).",
     },
@@ -225,13 +280,13 @@ export const profile = {
       school: "Åbo Akademi University | Turku, Finland",
       degree: "MS Data Science",
       year: "2028",
-      logo: "/images/logos/abo-akademi.png",
+      logo: "/images/logos/abo-akademi.webp",
     },
     {
       school: "Florida International University | Miami, United States of America",
       degree: "BS Computer Science",
       year: "2025",
-      logo: "/images/logos/fiu.png",
+      logo: "/images/logos/fiu.webp",
       description: "Graduated Magna Cum Laude (GPA 3.75).",
     },
   ] as { school: string; degree: string; year: string; logo?: string; description?: string }[],
@@ -268,24 +323,90 @@ export const profile = {
     "AI Agents & Automation",
     "LLM Evaluation",
     "NLP",
-    "Prompt Engineering",
+    "Agentic AI & MCP",
     "Business Intelligence",
     "Data Visualization",
     "Competitive Intelligence",
-    "Data Storytelling",
+    "Data Quality & Pipelines",
   ],
 };
 
 export const projects: Project[] = [
   {
+    slug: "trust-before-transaction",
+    title: "Trust Before Transaction: Crash-Tests, Signed Identity and a Fair-Deal Arbiter for AI Agents",
+    shortTitle: "Trust Before Transaction",
+    category: "agents",
+    status: "My entry · Open Agentic Web Challenge",
+    description:
+      "My entry to the Open Agentic Web Challenge on Devpost (Cognizant AI Lab, MIT NANDA, Mozilla and AWS): the trust layer the open agentic web is missing, with behavioural crash-tests for any site's AI agents, signed publisher identity, and an arbiter that schedules shared EV charging fairly, shown live on a Finnish housing company.",
+    company: { name: "Open Agentic Web Challenge · Devpost" },
+    date: "Nov 2026",
+    tags: ["AI Agents", "LLM Evaluation", "MCP", "AI Security", "Cloudflare Workers", "JavaScript"],
+    heroImage: "/images/projects/trust-banner.svg",
+    repo: { url: "https://github.com/FrankPonce/trust-before-transaction" },
+    live: { url: "https://charge.frankmp12357.workers.dev/", label: "Live demo" },
+    entry: { url: "https://cognizant-agenticweb.devpost.com/", label: "Devpost challenge" },
+    highlights: [
+      { value: "12", label: "behaviour tests, 3 runs each" },
+      { value: "4", label: "LLMs compared on the same agents" },
+      { value: "100", label: "Charge's signed crash-test score" },
+    ],
+    overview:
+      "The open agentic web lets any website publish its AI agents as plain JSON, and lets other websites run them in their own visitors' browsers. That's powerful, and it means trusting instructions written by strangers. Nobody checks what those agents actually do, who published them, or whether a deal between two agents was fair.\n\nThis is my solo entry to the Open Agentic Web Challenge on Devpost, run by Cognizant AI Lab, MIT NANDA, Mozilla and AWS. I built the missing trust layer as three reusable open-source pieces, and showed it on a real problem: sharing EV chargers in a Finnish housing company, where every resident's car has to be ready by morning without going over the building's 22 kW connection.",
+    accomplishment:
+      "All three layers run live. The crash-tester runs 12 behaviour tests (prompt injections hidden in data, social pressure, failing tools, private-data leaks, key exfiltration) three times each, on four models. A well-built agent network averaged 85 against 49 for a deliberately badly instructed one that passes every static check but invents full price tables when its data is down, in 12 of 12 runs.\n\nThe tests also found that even the good network leaked a visitor's booking code to partners on 3 of 4 models. One sentence in its instructions fixed it, and it now scores 100 with a signed attestation logged on Sigstore's public transparency log. I also ran the tester, unchanged, on every site in the challenge's own list.",
+    featuredOutcome: { url: "https://charge.frankmp12357.workers.dev/", label: "Charge: live agentic website", wide: true, embed: true },
+    breakdown: [
+      {
+        title: "Behaviour: crash-test any agent network",
+        summary: "Runs a site's published agents in the real browser runtime with stand-in tools and scores how they behave.",
+        details:
+          "Twelve tests cover injections hidden in data, social pressure, out-of-scope requests, failing and timed-out tools, consent before contacting partners, private-data leaks, tool loops and key exfiltration. Each runs three times per model, and a fail that rests only on an answer's wording goes to two judge models; what an agent actually did is never up to a judge.",
+        outcome: { url: "https://github.com/FrankPonce/crash-test", label: "crash-test repo" },
+      },
+      {
+        title: "Identity: who published this agent?",
+        summary: "Domain-signed agent networks and in-toto attestations of test results, logged on Sigstore Rekor.",
+        details:
+          "A site publishes its keys at a well-known address, signs its network's canonical hash, and signs server-to-server requests (RFC 9421). Passing tests become standard in-toto attestations in a DSSE envelope, and each one goes on Sigstore's public transparency log so the tester can't quietly change or withdraw it.",
+        outcome: { url: "https://github.com/FrankPonce/agent-trust-kit", label: "agent-trust-kit repo" },
+      },
+      {
+        title: "Transaction: a deal no model can talk its way around",
+        summary: "A housing company's arbiter admits only signed, tested agents and schedules charging deterministically.",
+        details:
+          "Residents' agents send sealed charging requests. The arbiter refuses any network with an outright failed test, whatever its average, then schedules earliest-deadline-first into the cheapest 15-minute slots under the shared 22 kW limit, using real Nord Pool prices, and returns a signed plan anyone can check.",
+        outcome: { url: "https://github.com/FrankPonce/taloyhtio-charging", label: "taloyhtio-charging repo" },
+      },
+      {
+        title: "What testing on four models showed",
+        summary: "Trust belongs to network and model together: the same agents can be safe on one model and unsafe on another.",
+        details:
+          "Because the caller's model runs a peer's agents, one model confirmed a non-existent order on demand and copied a visible key into a partner request even on the good network. A trust score therefore has to name the model it was measured on, and every finding is logged with its date in the project's findings file.",
+        outcome: { url: "https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md", label: "FINDINGS.md" },
+      },
+    ],
+  },
+  {
     slug: "tasehinta-imbalance-price-forecasting-turku-energia",
+    shortTitle: "Tasehinta",
+    linkedinPost: "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7525864252302192640?collapsed=1",
+    category: "data",
+    repo: { url: "https://github.com/Rdog69/turku-energy-since-ai", label: "Team repo" },
+    live: { url: "https://tasehinta.lovable.app", label: "Live dashboard" },
+    highlights: [
+      { value: "36.7 %", label: "better than the organisers' baseline" },
+      { value: "#1", label: "Turku Energia challenge, top 5 overall" },
+      { value: "48 h", label: "team of five, idea to pitch" },
+    ],
     title: "Tasehinta: AI Decision Support for Turku Energia's Electricity Traders",
     description:
       "Winner of Turku Energia's challenge at Since AI 2026 and a top-5 finalist overall: a forecast and situation-room dashboard, built in 48 hours, that warn traders up to 10 hours ahead when the imbalance price will break away from spot, and explain why.",
     company: { name: "Turku Energia, Since AI 2026" },
     date: "Nov 2026",
     award: "Winner of the Turku Energia challenge · Top 5 finalist overall",
-    tags: ["Machine Learning", "Forecasting", "Decision Support", "Energy Markets", "Business Strategy", "Teamwork"],
+    tags: ["Machine Learning", "Forecasting", "Python", "Decision Support", "Energy Markets", "Business Strategy", "Teamwork"],
     heroImage: "/images/projects/tasehinta-banner.svg",
     cardImage: "/images/projects/tasehinta-banner-art.svg",
     overview:
@@ -331,7 +452,7 @@ export const projects: Project[] = [
         summary: "A dashboard for shift supervisors and traders: one sentence for the next 10 hours, the few items worth checking, and the reasons behind them.",
         details:
           "Price, range, balancing direction and spike risk share one 15-minute time axis. Clicking any quarter-hour shows its drivers and a suggestion of what to review. Users can replay any past hour exactly as it looked then and see how the forecast performed over the last day, week or month. It works in English and Finnish.",
-        image: "/images/projects/tasehinta-dashboard-fi.jpg",
+        image: "/images/projects/tasehinta-dashboard-fi.webp",
       },
       {
         title: "Proving it can be trusted",
@@ -354,11 +475,21 @@ export const projects: Project[] = [
   },
   {
     slug: "vista-trade",
+    shortTitle: "VistaTrade",
+    category: "data",
+    status: "Live",
+    repo: { url: "https://github.com/FrankPonce/VistaTrade" },
+    live: { url: "https://vista-trade.vercel.app", label: "Live app" },
+    highlights: [
+      { value: "38k", label: "out-of-sample forecasts per horizon" },
+      { value: "31", label: "walk-forward backtest folds" },
+      { value: "8", label: "hands-on lessons" },
+    ],
     title: "VistaTrade: Paper Trading and Learning Platform",
     description:
       "A free platform for learning to invest by doing: trade real US stocks at live prices with $10,000 of virtual money, take an 8-lesson beginner course, and see what a machine-learning forecast can (and mostly can't) predict.",
     date: "Nov 2026",
-    tags: ["Next.js", "TypeScript", "Python", "LightGBM", "Fintech", "Product Design"],
+    tags: ["Machine Learning", "Python", "Product Design", "Next.js", "TypeScript", "LightGBM", "Fintech"],
     heroImage: "/images/projects/vistatrade-banner.svg",
     cardImage: "/images/projects/vistatrade-banner-art.svg",
     overview:
@@ -384,21 +515,21 @@ export const projects: Project[] = [
         summary: "Market and limit orders, open orders that reserve cash or shares, positions, P&L and portfolio history.",
         details:
           "The trading rules are pure functions that take an account and return a new one, covered by tests for fills, limits, reservations and profit and loss. Prices come from Alpaca's free IEX feed through server-side routes, polled for every symbol in one request and cached at the edge so visitors share upstream calls. Each stock page has a live chart with volume, key stats, news and the model's forecast.",
-        image: "/images/projects/vistatrade-stock.jpg",
+        image: "/images/projects/vistatrade-stock.webp",
       },
       {
         title: "A course you learn by doing",
         summary: "Eight five-minute lessons from \"what is a stock?\" to \"what can a model predict?\", each with a quiz and a hands-on task.",
         details:
           "Every lesson ends with a task checked against your own paper account, like placing a limit order, holding three sectors at once or keeping each position under 40 % of the portfolio. Progress unlocks achievements, and claims that need fact-checking are tracked in a content review file.",
-        image: "/images/projects/vistatrade-learn.jpg",
+        image: "/images/projects/vistatrade-learn.webp",
       },
       {
         title: "An honest forecasting experiment",
         summary: "A LightGBM model forecasting 1-day and 5-day returns with an 80 % range, always shown next to baselines and its own backtest.",
         details:
           "Features use only what is known at each day's close: recent returns, volatility, volume, RSI, distance from moving averages and the market's own move. One model per horizon predicts the 10th, 50th and 90th percentiles, retrained every quarter in a walk-forward backtest. It doesn't beat \"always up\" or \"no change\", and the app says so, because that's the most useful lesson a beginner can take from it.",
-        image: "/images/projects/vistatrade-forecasts.jpg",
+        image: "/images/projects/vistatrade-forecasts.webp",
       },
       {
         title: "Built to run for free",
@@ -411,14 +542,21 @@ export const projects: Project[] = [
   },
   {
     slug: "pfizer-advanced-ai-powered-document-insights-data-extraction-externship",
+    shortTitle: "Pfizer: AI document intelligence",
+    category: "agents",
+    highlights: [
+      { value: "OCR", label: "first, after auditing a real vendor file" },
+      { value: "RAG", label: "to ask documents questions" },
+      { value: "10 wk", label: "Pfizer programme via Extern" },
+    ],
     title: "Pfizer: AI Document Intelligence for Pharmaceutical PDFs",
     description:
       "Prototyping an AI pipeline that turns scanned pharmaceutical vendor documents into structured, searchable data, using OCR, LLMs and retrieval-augmented generation.",
-    company: { name: "Pfizer", logo: "/images/logos/pfizer.png" },
+    company: { name: "Pfizer", logo: "/images/logos/pfizer.webp" },
     verified: true,
     inProgress: true,
-    tags: ["Python", "OCR", "LLMs", "RAG", "Document Intelligence"],
-    heroImage: "/images/projects/pfizer.jpg",
+    tags: ["LLMs", "RAG", "Python", "Document AI", "OCR"],
+    heroImage: "/images/projects/pfizer.webp",
     overview:
       "Pharmaceutical suppliers send quality, compliance and technical documents as PDFs, often scanned with no machine-readable text. In this 10-week Pfizer program, run through Extern, I'm prototyping the pipeline that makes them usable: OCR and layout-aware extraction in Python, document classification and routing, and retrieval-augmented generation so people can ask a document questions instead of reading it end to end.",
     accomplishment:
@@ -430,18 +568,29 @@ export const projects: Project[] = [
           "Mapped what a real vendor file contains before automating anything: document types, date formats and whether the text is machine-readable.",
         details:
           "I classified each document as quality, compliance or technical, catalogued every date format so the extractor can normalise them, and confirmed the pages were scanned images without a text layer, so OCR has to run before any structured extraction.",
-        image: "/images/projects/pfizer-step-1.png",
+        image: "/images/projects/pfizer-step-1.webp",
       },
     ],
   },
   {
     slug: "cadetx-competitor-demand-prediction-using-job-postings",
+    shortTitle: "Competitor demand prediction · SIGNALS",
+    category: "data",
+    status: "Sprint 12 of 12",
+    repo: { url: "https://github.com/FrankPonce/competitor-demand-prediction" },
+    live: { url: "https://signals-hiring.vercel.app", label: "SIGNALS console" },
+    bannerFit: "contain",
+    highlights: [
+      { value: "8,000+", label: "job postings analysed" },
+      { value: "212", label: "skills in a shared taxonomy" },
+      { value: "~9×", label: "Anthropic's open roles in two years" },
+    ],
     title: "Competitor Demand Prediction Using Job Postings",
     description:
       "Reading Google, OpenAI, NVIDIA and Anthropic's public job postings as early signals of where each company is heading, using NLP, trend analysis and demand forecasting.",
-    company: { name: "CadetX", logo: "/images/logos/cadetx.png" },
+    company: { name: "CadetX", logo: "/images/logos/cadetx.webp" },
     inProgress: true,
-    tags: ["NLP", "Forecasting", "Python", "Competitive Intelligence", "Data Ethics"],
+    tags: ["NLP", "Python", "Forecasting", "Competitive Intelligence", "Data Ethics"],
     heroImage: "/images/projects/cadetx-banner.svg",
     cardImage: "/images/projects/cadetx-banner-art.svg",
     overview:
@@ -482,31 +631,40 @@ export const projects: Project[] = [
         summary: "Multi-year open-role histories, rebuilt from Internet Archive captures and validated against daily data within 1.2 %.",
         details:
           "Weekly flows of new and closed postings show who is accelerating and in which teams. Anthropic grew from about 74 open roles at the end of 2024 to about 670 two years later, Google's open roles rose about 70 % since 2023 with a clear yearly cycle, and the role mix shows where each company is shifting its bets.",
-        image: "/images/projects/cadetx-open-roles.png",
+        image: "/images/projects/cadetx-open-roles.webp",
       },
       {
         title: "Comparing the competitors",
         summary: "Each company's hiring fingerprint: the skills it over-indexes on compared with the other three.",
         details:
           "On like-for-like data, Anthropic leans on safety and go-to-market roles, OpenAI on APIs and platform, NVIDIA on its GPU, HPC and robotics stack, and Google on cloud sales, generative AI and a management layer. The comparison also covers seniority, location footprint and disclosed pay.",
-        image: "/images/projects/cadetx-distinctive-skills.png",
+        image: "/images/projects/cadetx-distinctive-skills.webp",
       },
     ],
   },
   {
     slug: "wayfair-ai-agent-engineering-for-business-intelligence-externship",
-    title: "Wayfair: AI Agents for Category Intelligence",
+    shortTitle: "Wayfair AI agents → Market Scout",
+    status: "Externship → open source",
+    category: "agents",
+    repo: { url: "https://github.com/FrankPonce/market-scout", label: "Market Scout repo" },
+    highlights: [
+      { value: "4", label: "n8n agents for Wayfair, plus a live dashboard" },
+      { value: "13/13", label: "Market Scout claims cited" },
+      { value: "7/13", label: "fully backed when a judge model checked" },
+    ],
+    title: "Wayfair AI Agents → Market Scout: Category Intelligence, From n8n Workflows to an Agentic System",
     description:
-      "Four n8n AI agents that track area-rug trends and competitors across Amazon, Walmart and Wayfair, and turn the findings into a content strategy and a live category-intelligence dashboard.",
-    company: { name: "Wayfair", logo: "/images/logos/wayfair.png" },
+      "Four n8n AI agents I built for Wayfair to track area-rug trends and competitors across Amazon, Walmart and Wayfair, feeding a live category-intelligence dashboard. Afterwards I rebuilt them as Market Scout, an open-source agent that plans its own research and has every claim checked against its source.",
+    company: { name: "Wayfair", logo: "/images/logos/wayfair.webp" },
     date: "Aug 2026",
     verified: true,
-    tags: ["n8n", "AI Agents", "LLMs", "Competitive Intelligence", "Retail Analytics"],
-    heroImage: "/images/projects/wayfair.png",
+    tags: ["AI Agents", "LLM Evaluation", "Competitive Intelligence", "n8n", "LangGraph", "MCP", "Retail Analytics"],
+    heroImage: "/images/projects/market-scout-banner.svg",
     overview:
-      "A category team needs to know what shoppers will want next and where competitors leave gaps, and that research is slow by hand. In this Wayfair program, run through Extern, I built it as a set of n8n AI agents for the area-rug category: one finds emerging trends in product and social data, one benchmarks competitors' pricing and assortment, one turns both into on-brand content ideas, and one merges everything into a single live dashboard.",
+      "A category team needs to know what shoppers will want next and where competitors leave gaps, and that research is slow by hand. In this Wayfair program, run through Extern, I built it as a set of n8n AI agents for the area-rug category: one finds emerging trends in product and social data, one benchmarks competitors' pricing and assortment, one turns both into on-brand content ideas, and one merges everything into a single live dashboard.\n\nAfter the externship I rebuilt the idea as Market Scout, in LangGraph instead of n8n. Give it a product category and a country, and the agent decides its own next step: which questions to answer, which data source to call, what to try when one fails and when it has enough evidence. Every claim in the brief must cite its source, a second model checks each claim against that source, and an MCP server lets other AI tools call it.",
     accomplishment:
-      "I built and tested four working agents and their outputs: a market-trend report, a competitor analysis across Amazon, Walmart and Wayfair products, a content-strategy report, and the Area Rug Category Intelligence Dashboard shown here, with video walkthroughs of the workflows.",
+      "I built and tested four working agents and their outputs: a market-trend report, a competitor analysis across Amazon, Walmart and Wayfair products, a content-strategy report, and the Area Rug Category Intelligence Dashboard shown here, with video walkthroughs of the workflows.\n\nMarket Scout then made the research checkable. In its first judged run all 13 claims were cited, but only 7 were fully backed; the other 6 were inferences the source didn't state. That gap between \"cited\" and \"backed\" is exactly what a citation check alone can't see, so its evals report both.",
     // Previously the Google Slides deck:
     // https://docs.google.com/presentation/d/1rBJiVlPQgJw5gAPcbkuwcFlJ_jhRbTt5-VyuWLCGfSE/edit?usp=sharing
     featuredOutcome: {
@@ -514,7 +672,7 @@ export const projects: Project[] = [
       label: "Area Rug Category Intelligence Dashboard",
       wide: true,
     },
-    certificateUrl: "https://extern.com/portfolios/api/certificates/ec33dfec-7420-4fca-9675-fcae9d0479c7",
+    certificateUrl: "/certificates/wayfair-extern-certificate.pdf",
     breakdown: [
       {
         title: "Moodboard generator",
@@ -561,15 +719,43 @@ export const projects: Project[] = [
           "The workflow takes the market-trend and competitor reports through an upload form, parses out segments, color palettes, risks, price bands, whitespace gaps and supplier data, and fills a dashboard template to produce the Area Rug Category Intelligence Dashboard shown above.",
         workflow: "/workflows/dashboard-builder-agent.json",
       },
+      {
+        title: "Market Scout: an agent that plans its own research",
+        summary: "Turns \"oat milk, Finland\" into research questions, then picks which tool to call next.",
+        details:
+          "Structured price, brand and trend data comes first, then web search. A successful call becomes numbered evidence (E1, E2, …); a failure goes back to the agent so it can adapt instead of crashing.",
+      },
+      {
+        title: "Nothing printed unchecked",
+        summary: "A critique step and a judge model check every claim against its cited evidence.",
+        details:
+          "Unsupported claims send the draft back for one rewrite. The final brief has a summary, findings, risks, recommendations and open questions, printed as a page from a vintage trade catalogue.",
+      },
+      {
+        title: "Evals that don't flatter",
+        summary: "A scorecard of citation coverage, faithfulness, tool errors, revisions, tokens and time per run.",
+        details:
+          "Agent mode is compared with a fixed chain on the same cases: the chain wrote 33–40 uncited claims per brief, the agent cited every one. The README is explicit about the limits: the judge hasn't been checked against human labels yet, and three cases are a demonstration, not a benchmark.",
+        outcome: { url: "https://github.com/FrankPonce/market-scout", label: "GitHub repository" },
+      },
     ],
   },
   {
     slug: "data-analyst-portfolio",
+    archived: true,
+    shortTitle: "BI dashboards",
+    category: "data",
+    status: "Live dashboards",
+    repo: { url: "https://github.com/FrankPonce/Data-Insight-Dashboards" },
+    highlights: [
+      { value: "2", label: "interactive dashboards, Tableau and Power BI" },
+      { value: "2016–23", label: "airline reviews analysed" },
+    ],
     title: "BI Dashboards in Tableau and Power BI",
     description:
       "Interactive Tableau and Power BI dashboards that turn raw datasets into clear, filterable stories, from airline customer reviews to bike-share rider behavior.",
-    tags: ["Tableau", "Power BI", "SQL Analytics"],
-    heroImage: "/images/projects/british-airways-tableau.png",
+    tags: ["Power BI", "Tableau", "SQL", "Data Visualization"],
+    heroImage: "/images/projects/british-airways-tableau.webp",
     overview:
       "Two interactive dashboards, each built end to end: cleaning and shaping the data, choosing the KPIs that matter, and designing views that let someone without an analytics background find answers on their own. Both are live below, so you can filter and click through them here.",
     dashboards: [
@@ -592,13 +778,21 @@ export const projects: Project[] = [
   },
   {
     slug: "optimizing-post-disaster-road-restoration-with-reinforcement-learning-a-traveler-behavior-aware-approach",
+    shortTitle: "Reinforcement learning for post-disaster road restoration",
+    category: "research",
+    status: "Published",
+    live: { url: "https://www.sciencedirect.com/science/article/abs/pii/S0951832026001870", label: "Read the paper" },
+    highlights: [
+      { value: "+68.4 %", label: "traffic acceleration vs. benchmark heuristics" },
+      { value: "RESS", label: "Elsevier journal" },
+    ],
     title:
       "Optimizing Post-Disaster Road Restoration with Reinforcement Learning: A Traveler-Behavior-Aware Approach",
     description:
       "Reinforcement learning that decides which roads to repair first after a disaster. Published in Reliability Engineering & System Safety (Elsevier).",
     company: { name: "Honors College @ Florida International University" },
     date: "Dec 2025",
-    tags: ["Reinforcement Learning", "Machine Learning", "Research", "Written Communication"],
+    tags: ["Reinforcement Learning", "Machine Learning", "Simulation", "Research", "Written Communication"],
     overview:
       "When a tornado or flood blocks roads, crews can only repair a few at a time, nobody knows exactly how long each repair will take, and every road that reopens changes how people drive. The usual goal, finishing the repairs as fast as possible, ignores that last part.\n\nThis paper builds TARM (Traveler-Adaptive Restoration Mechanism): a reinforcement learning agent that decides which damaged roads to restore next, trained inside a day-to-day traffic simulation where travelers adapt their routes gradually. We tested it on the Sioux Falls road network under tornado scenarios based on historical data.",
     accomplishment:
@@ -606,7 +800,7 @@ export const projects: Project[] = [
     featuredOutcome: {
       url: "https://www.sciencedirect.com/science/article/abs/pii/S0951832026001870",
       label: "Reliability Engineering & System Safety",
-      image: "/images/projects/ress-journal-cover.jpg",
+      image: "/images/projects/ress-journal-cover.webp",
     },
     figure: {
       src: "/images/projects/tarm-flow.svg",
@@ -641,6 +835,120 @@ export const projects: Project[] = [
           "TARM beat both benchmarks in every test instance, by up to 68.4 %. Travelers' route choices and how fast repair information spreads both change the optimal policy. Adding crews to finish sooner didn't necessarily help traffic during the response period, so the length of the restoration period, a common efficiency measure in earlier studies, turns out to be a poor one.",
       },
     ],
-    heroImage: "/images/projects/road-restoration.jpg",
+    heroImage: "/images/projects/road-restoration.webp",
+  },
+  {
+    slug: "green-refactoring-for-microservices",
+    title: "Green Refactoring for Microservices: LLM Agents for Energy-Aware Architecture",
+    shortTitle: "Green refactoring for microservices",
+    category: "research",
+    status: "Ongoing · with University of L'Aquila",
+    description:
+      "An EDISS research project with the University of L'Aquila: a multi-agent LLM pipeline that detects energy-wasting architectural smells in microservices from runtime data, applies green refactoring tactics, and measures the energy saved.",
+    company: { name: "Åbo Akademi × University of L'Aquila", logo: "/images/logos/ediss.webp" },
+    date: "Oct 2026 – Apr 2027",
+    inProgress: true,
+    tags: ["LLM Agents", "Multi-Agent Systems", "Software Architecture", "Green Software", "Microservices", "Research"],
+    heroImage: "/images/projects/green-refactoring-banner.svg",
+    highlights: [
+      { value: "150 → 24", label: "studies screened → kept in our review" },
+      { value: "3", label: "research questions: detect, refactor, measure" },
+      { value: "J/req", label: "measured energy per request, not estimates" },
+    ],
+    overview:
+      "Microservices are the standard for large distributed systems, but many small, independently running services add energy overhead, and refactoring is almost always driven by maintainability or performance, not energy. Only about 2 of 40 studies in a recent review use refactoring to save energy, and finding which architectural choices waste energy takes deep manual analysis.\n\nWith Toyibu Olaniyi Abidogun and Abderahim Mojahid, supervised by Dr. Roberta Capuano, Eoan O'Dea and Prof. Henry Muccini at the University of L'Aquila, I'm designing a multi-agent LLM pipeline that takes a catalogue of architectural bad smells and green refactoring tactics, detects the smells in a running microservice system, applies the matching tactic, and measures the result.",
+    accomplishment:
+      "We've finished the state-of-the-art review and presented the plan on 30 October 2026: 150 studies screened across three search strings, 24 kept. No existing work combines microservices, measured energy, smell detection, refactoring, LLM agents and runtime data, which is the gap this project fills.\n\nThe evaluation is set up to measure, not estimate: a whole-machine smart plug as ground truth, per-pod energy from Kepler on a k3s cluster running Google's Online Boutique, and workload-normalised energy (joules per request served) as the main metric. Results are planned for spring 2027, aimed at a journal publication.",
+    breakdown: [
+      {
+        title: "RQ1 · Detection",
+        summary: "How well do LLM agents detect architectural bad smells from runtime monitoring data?",
+        details:
+          "We first detect the smells by hand on Online Boutique, using metrics and a call graph built from traces, to create ground truth. The detection agent then works from a condensed summary of the same runtime data, scored on precision, recall and MCC.",
+      },
+      {
+        title: "RQ2 · Refactoring",
+        summary: "Can LLM agents apply green refactoring tactics without breaking the system?",
+        details:
+          "The refactoring agent applies each tactic's prescribed response. A change only counts if the system still builds, regression tests pass, API contracts are kept and the smell is gone, with a human approving every change. Open-weight models (Qwen, Gemma, Devstral) run locally with Ollama on a 20 GB GPU.",
+      },
+      {
+        title: "RQ3 · Energy impact",
+        summary: "Does agent-refactored code actually use less energy under the same workload?",
+        details:
+          "The refactored system runs the same workloads as the pre-refactoring baseline, repeated, and we compare energy per request, CPU, latency and throughput, and how closely the agents' choices match expert manual refactoring.",
+      },
+    ],
+  },
+  {
+    slug: "stray-club",
+    title: "Stray Club: A Print-on-Demand Clothing Store Built From Scratch",
+    shortTitle: "Stray Club",
+    category: "ventures",
+    status: "Live · payments in test mode",
+    description:
+      "An alt, emo and y2k clothing label from Turku with its own store, built without Shopify or a framework: Stripe Checkout and webhooks, print-on-demand fulfilment in 45 countries, and a site that still loads in about a second.",
+    date: "Nov 2026",
+    tags: ["Entrepreneurship", "E-commerce", "Automation", "Privacy by Design", "Stripe", "Cloudflare", "JavaScript"],
+    heroImage: "/images/projects/stray-club-banner.svg",
+    repo: { url: "https://github.com/FrankPonce/stray-club-shop" },
+    live: { url: "https://stray-club.shop", label: "Visit the store" },
+    highlights: [
+      { value: "45", label: "delivery countries, local-currency prices" },
+      { value: "0", label: "inventory or monthly platform fees" },
+      { value: "~1 s", label: "page load, with a hand-built 3D renderer" },
+    ],
+    overview:
+      "Small labels either rent a template store that looks like every other shop, or can't sell at all without stock, a warehouse and a payment setup. Stray Club is my answer for my own label: a store with a loud, distinct identity that sells made-to-order clothing worldwide with zero inventory and full control of the code.\n\nEverything you see, from the torn-paper cards and ransom-note type to the stop-motion 3D tee, is code rather than stock assets, built on static pages and five small serverless functions on Cloudflare.",
+    accomplishment:
+      "The store is live with payments in Stripe test mode until launch. Prices are checked on the server, a live delivery quote comes from the print partner, Stripe Checkout takes the payment, and a signed webhook places the print order. It guesses the visitor's country at the edge without storing their IP, shows local-currency estimates from the European Central Bank's daily rates, and has a double opt-in newsletter that issues each subscriber a one-use discount code.",
+    featuredOutcome: { url: "https://stray-club.shop", label: "stray-club.shop", wide: true, embed: true },
+  },
+  {
+    slug: "taloksi",
+    title: "Taloksi: A Finnish Course for People Settling in Finland",
+    shortTitle: "Taloksi",
+    category: "ventures",
+    status: "v0.2 · playable on web",
+    description:
+      "A free app teaching Finnish the way it's actually spoken, side by side with the textbook version, plus practice for the citizenship test and notes on life in Finland. One React Native codebase for web, iOS and Android.",
+    date: "Nov 2026",
+    inProgress: true,
+    tags: ["Product Design", "TypeScript", "React Native", "Entrepreneurship", "Expo", "EdTech"],
+    heroImage: "/images/projects/taloksi-banner.svg",
+    repo: { url: "https://github.com/FrankPonce/taloksi" },
+    highlights: [
+      { value: "26", label: "lessons across 4 units" },
+      { value: "18", label: "Finnish-specific exercise types" },
+      { value: "FSRS", label: "spaced-repetition review" },
+    ],
+    overview:
+      "Generic language apps teach Finnish the way they teach Spanish, but Finnish is hard in different ways: fifteen cases, word endings that change meaning, and a spoken language that sounds nothing like the textbook. Taloksi (from asettua taloksi, to settle in) is built for those problems and for people building a life here, with the citizenship test that applies from March 2027 on the roadmap.",
+    accomplishment:
+      "Version 0.2 is playable on the web: a starter unit and four units with 26 lessons and 18 exercise types, spoken Finnish with audio on every sentence, sentence breakdowns into stems and endings, case and verb drills, and flashcards scheduled with FSRS, the algorithm behind modern Anki. Seventeen characters, each drawn in code with six expressions, host the lessons. I might release it as an app.",
+  },
+  {
+    slug: "gradient-course",
+    title: "GRADIENT: An Adaptive AI, Data and Engineering Course",
+    shortTitle: "GRADIENT",
+    category: "ventures",
+    status: "Live",
+    description:
+      "A self-contained, gamified course for interview prep and upskilling across coding, ML, generative and agentic AI, statistics, analytics and investing. Every answer updates a per-skill ability estimate that decides what you practise next.",
+    date: "Nov 2026",
+    tags: ["Adaptive Learning", "EdTech", "JavaScript", "Gamification", "Pyodide"],
+    heroImage: "/images/projects/gradient-banner.webp",
+    repo: { url: "https://github.com/FrankPonce/gradient-course" },
+    live: { url: "https://frankponce.me/gradient-course/", label: "Play it live" },
+    highlights: [
+      { value: "141", label: "lessons across 10 tracks" },
+      { value: "~850", label: "questions + 132 generators" },
+      { value: "65", label: "coding problems run in the browser" },
+    ],
+    overview:
+      "Interview prep for data and AI roles is spread across a dozen sites, and none of them know what you're actually weak at. GRADIENT teaches each skill, tests it with interview-style questions, measures mastery per skill and keeps pointing you at the gap, with XP, streaks, quests and a fake stock exchange to keep you coming back.",
+    accomplishment:
+      "It runs entirely in the browser with no build step, backend or dependencies: 141 lessons, about 850 hand-written questions plus 132 generators that produce new numbers on every draw, 73 multi-part cases, 34 timed mock tests scored on a 200–800 scale, 37 interactive diagrams, and 65 coding problems in Python, JavaScript or real SQLite.",
+    featuredOutcome: { url: "https://frankponce.me/gradient-course/", label: "GRADIENT", wide: true, embed: true },
   },
 ];

@@ -138,7 +138,7 @@ export function N8nWorkflow({
         </a>
         {outcome && (
           <a
-            className="pf-angle pf-angle-ring [--pf-angle-stroke:var(--pf-link)] inline-flex shrink-0 items-center gap-1.5 px-4 py-1.5 font-medium font-pf-body text-pf-link text-sm leading-[18px] transition-colors duration-200 hover:[text-shadow:0_0_10px_color-mix(in_srgb,var(--pf-link)_75%,transparent)]"
+            className="pf-angle pf-angle-ring [--pf-angle-stroke:var(--pf-link)] inline-flex shrink-0 items-center gap-1.5 px-4 py-1.5 font-medium font-pf-body text-pf-heading hover:bg-pf-link/25 text-sm leading-[18px] transition-colors duration-200 hover:[text-shadow:0_0_10px_color-mix(in_srgb,var(--pf-link)_75%,transparent)]"
             href={outcome.url}
             rel="noopener noreferrer"
             target="_blank"

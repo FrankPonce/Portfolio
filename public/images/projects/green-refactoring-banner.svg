@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">Green Refactoring for Microservices</title>
+  <desc id="d">LLM agents that detect energy-wasting architectural smells in microservices, refactor them and measure the energy saved.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#050a07"/>
+      <stop offset="1" stop-color="#0b1a12"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#12261a" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#050a07" stop-opacity="1"/>
+      <stop offset="0.55" stop-color="#050a07" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#050a07" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#910011" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#910011" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="300" rx="16" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="16" fill="url(#grid)" opacity="0.8"/>
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="16" fill="none" stroke="#3ddc97" stroke-opacity="0.3"/>
+
+  <!-- microservice call graph -->
+  <g stroke-linecap="round">
+    <g stroke="#2f6b4c" stroke-width="2.5" fill="none">
+      <path d="M720 150 L820 90"/><path d="M720 150 L820 210"/>
+      <path d="M820 90 L940 70"/><path d="M820 90 L940 150"/>
+      <path d="M820 210 L940 150"/><path d="M820 210 L940 235"/>
+      <path d="M940 70 L1060 110"/><path d="M940 150 L1060 110"/><path d="M940 235 L1060 200"/>
+    </g>
+    <!-- chatty pair: the smell -->
+    <path d="M940 150 C 990 120, 1010 180, 1060 200" stroke="#910011" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+    <path d="M940 150 C 990 190, 1020 140, 1060 200" stroke="#910011" stroke-width="2.5" stroke-dasharray="6 6" fill="none"/>
+  </g>
+  <circle cx="1000" cy="168" r="46" fill="url(#glow)"/>
+  <g stroke="#050a07" stroke-width="3">
+    <circle cx="720" cy="150" r="11" fill="#3ddc97"/>
+    <circle cx="820" cy="90" r="11" fill="#3ddc97"/>
+    <circle cx="820" cy="210" r="11" fill="#3ddc97"/>
+    <circle cx="940" cy="70" r="11" fill="#3ddc97"/>
+    <circle cx="940" cy="150" r="12" fill="#910011"/>
+    <circle cx="940" cy="235" r="11" fill="#3ddc97"/>
+    <circle cx="1060" cy="110" r="11" fill="#3ddc97"/>
+    <circle cx="1060" cy="200" r="12" fill="#910011"/>
+  </g>
+  <!-- energy bolt -->
+  <path d="M1128 40 L1104 82 H1122 L1112 118 L1144 70 H1126 Z" fill="#3ddc97"/>
+  <g transform="translate(978 50)" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="13" font-weight="700">
+    <rect width="92" height="26" rx="13" fill="#2a0a0f" stroke="#910011"/>
+    <text x="46" y="17.5" fill="#ffffff" text-anchor="middle">BAD SMELL</text>
+  </g>
+
+  <rect width="760" height="300" fill="url(#fade)"/>
+
+  <g font-family="'Segoe UI', Inter, -apple-system, 'Helvetica Neue', Arial, sans-serif">
+    <text x="56" y="78" fill="#8fb39f" font-size="15" font-weight="600" letter-spacing="3">LLM AGENTS · ENERGY · SOFTWARE ARCHITECTURE</text>
+    <text x="56" y="132" fill="#eaf5ee" font-size="44" font-weight="700" letter-spacing="2">GREEN <tspan fill="#3ddc97" font-style="italic" font-weight="600" letter-spacing="0">refactoring</tspan></text>
+    <text x="56" y="172" fill="#8fb39f" font-size="20">Agents that find energy-wasting microservice designs and fix them</text>
+    <g font-size="15" font-weight="600" fill="#eaf5ee">
+      <rect x="56" y="206" width="104" height="34" rx="17" fill="#0a1a12" stroke="#1f3d2c"/>
+      <circle cx="76" cy="223" r="6" fill="#910011"/><text x="90" y="228">Detect</text>
+      <rect x="172" y="206" width="118" height="34" rx="17" fill="#0a1a12" stroke="#1f3d2c"/>
+      <circle cx="192" cy="223" r="6" fill="#3ddc97"/><text x="206" y="228">Refactor</text>
+      <rect x="302" y="206" width="160" height="34" rx="17" fill="#0a1a12" stroke="#1f3d2c"/>
+      <circle cx="322" cy="223" r="6" fill="#f0b429"/><text x="336" y="228">Measure joules</text>
+    </g>
+  </g>
+</svg>

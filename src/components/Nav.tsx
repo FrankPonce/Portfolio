@@ -46,8 +46,8 @@ export function Nav({ fixedActive }: { fixedActive?: Tab }) {
             <span className="whitespace-nowrap font-pf-gothic text-[24px] text-pf-heading leading-none sm:text-[30px] lg:text-[38px]">
               {profile.name}
             </span>
-            <span aria-hidden="true" className="hidden h-6 w-px shrink-0 bg-pf-text-muted/50 lg:block" />
-            <span className="hidden truncate font-pf-body text-[15px] text-pf-text-muted leading-5 lg:block">
+            <span aria-hidden="true" className="hidden h-6 w-px shrink-0 bg-pf-text-muted/50 xl:block" />
+            <span className="hidden truncate font-pf-body text-[15px] text-pf-text-muted leading-5 xl:block">
               {profile.role}
             </span>
           </p>
@@ -73,10 +73,12 @@ export function Nav({ fixedActive }: { fixedActive?: Tab }) {
 
         <div className="hidden min-w-0 items-center gap-6 lg:flex lg:w-[358px] lg:justify-end">
           <a
-            className="min-w-0 truncate font-normal font-pf-body text-base text-pf-text leading-5 underline decoration-solid underline-offset-2 transition-all hover:text-pf-link hover:opacity-70"
+            aria-label={`Email ${profile.contact.email}`}
+            className="flex min-w-0 items-center gap-2 font-normal font-pf-body text-base text-pf-text leading-5 transition-all hover:text-pf-link hover:opacity-70"
             href={`mailto:${profile.contact.email}`}
           >
-            {profile.contact.email}
+            <Icon name="envelope" className="size-6 shrink-0 xl:hidden" />
+            <span className="hidden truncate underline decoration-solid underline-offset-2 xl:inline">{profile.contact.email}</span>
           </a>
           <div className="flex shrink-0 items-center gap-6">
             <a

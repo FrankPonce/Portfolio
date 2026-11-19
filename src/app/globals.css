@@ -49,7 +49,7 @@
   /* blood red for fills, outlines and graphics; a lighter tint of it for small red text (readable on black) */
   --pf-accent: #910011;
   --pf-on-accent: #1c1b1b;
-  --pf-link: #e8475a;
+  --pf-link: #910011;
   --pf-highlight: #910011;
   --pf-on-highlight: #1c1b1b;
   --pf-tag: rgba(255, 255, 255, 0.1);
@@ -60,13 +60,13 @@
   --pf-hero-gradient:
     linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0) 100%),
     linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.15) 50%, #000000 100%);
-  --pf-font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
-  --pf-font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --pf-font-display: var(--font-bricolage), var(--font-inter), system-ui, sans-serif;
+  --pf-font-body: var(--font-inter), system-ui, -apple-system, sans-serif;
   /* gothic accents: blackletter wordmark + readable gothic headings */
-  --pf-font-gothic: "Pirata One", "Grenze Gotisch", serif;
-  --pf-font-heading: "Grenze Gotisch", "Bricolage Grotesque", serif;
-  --pf-radius-lg: 24px;
-  --pf-radius-md: 16px;
+  --pf-font-gothic: var(--font-pirata), var(--font-grenze), serif;
+  --pf-font-heading: var(--font-grenze), var(--font-bricolage), serif;
+  --pf-radius-lg: 0px;
+  --pf-radius-md: 0px;
   --pf-radius-pill: 9999px;
 
   --pf-noir-pill: rgba(255, 255, 255, 0.1);
@@ -186,7 +186,7 @@ body {
       #000 0deg,
       #2a0006 70deg,
       #910011 130deg,
-      #e8475a 160deg,
+      #910011 160deg,
       #910011 190deg,
       #2a0006 250deg,
       #000 360deg
@@ -205,7 +205,7 @@ body {
       105deg,
       transparent 30%,
       rgba(145, 0, 17, 0.12) 42%,
-      rgba(232, 71, 90, 0.16) 50%,
+      rgba(145, 0, 17, 0.16) 50%,
       rgba(145, 0, 17, 0.12) 58%,
       transparent 70%
     );
@@ -218,7 +218,7 @@ body {
     width: 3rem;
     height: 3rem;
     color: var(--pf-accent);
-    filter: drop-shadow(0 0 10px rgba(232, 71, 90, 0.55));
+    filter: drop-shadow(0 0 10px rgba(145, 0, 17, 0.55));
     animation: pf-sk-breathe 2.2s ease-in-out infinite;
   }
   .pf-skeleton-label {
@@ -252,7 +252,7 @@ body {
   }
   50% {
     transform: scale(1.1) rotate(45deg);
-    color: #e8475a;
+    color: #910011;
   }
 }
 @keyframes pf-sk-fade {
@@ -270,5 +270,91 @@ body {
   .pf-skeleton-star,
   .pf-skeleton-label {
     animation: none;
+  }
+}
+
+/*
+ * Angular card shape to match the "<===>" pills: a rectangle with all four corners cut off. .pf-cut clips the card; .pf-cut-ring draws a thin outline along every edge,
+ * diagonals included (a plain border would vanish at the cut corners). Stroke: --pf-cut-stroke.
+ */
+@layer components {
+  .pf-cut {
+    --pf-cut: 18px;
+    position: relative;
+    border-radius: 0;
+    clip-path: polygon(
+      var(--pf-cut) 0,
+      calc(100% - var(--pf-cut)) 0,
+      100% var(--pf-cut),
+      100% calc(100% - var(--pf-cut)),
+      calc(100% - var(--pf-cut)) 100%,
+      var(--pf-cut) 100%,
+      0 calc(100% - var(--pf-cut)),
+      0 var(--pf-cut)
+    );
+  }
+  .pf-cut-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    pointer-events: none;
+    background: var(--pf-cut-stroke, var(--pf-border));
+    transition: background-color 0.4s ease;
+    clip-path: polygon(
+      evenodd,
+      var(--pf-cut) 0,
+      calc(100% - var(--pf-cut)) 0,
+      100% var(--pf-cut),
+      100% calc(100% - var(--pf-cut)),
+      calc(100% - var(--pf-cut)) 100%,
+      var(--pf-cut) 100%,
+      0 calc(100% - var(--pf-cut)),
+      0 var(--pf-cut),
+      var(--pf-cut) 0,
+      calc(var(--pf-cut) + 0.4px) 1px,
+      1px calc(var(--pf-cut) + 0.4px),
+      1px calc(100% - var(--pf-cut) - 0.4px),
+      calc(var(--pf-cut) + 0.4px) calc(100% - 1px),
+      calc(100% - var(--pf-cut) - 0.4px) calc(100% - 1px),
+      calc(100% - 1px) calc(100% - var(--pf-cut) - 0.4px),
+      calc(100% - 1px) calc(var(--pf-cut) + 0.4px),
+      calc(100% - var(--pf-cut) - 0.4px) 1px,
+      calc(var(--pf-cut) + 0.4px) 1px
+    );
+  }
+}
+
+/*
+ * Scroll reveal for the work grid: each card arrives as a red outline around black,
+ * slides up and comes into focus, then its outline settles to grey and the content fades in.
+ * Only runs when scripting is on (so cards never stay hidden without JS) and motion is allowed.
+ */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .pf-reveal {
+    transition: transform 0.9s cubic-bezier(0.2, 0.75, 0.2, 1);
+    transition-delay: calc(var(--pf-i, 0) * 110ms);
+  }
+  .pf-reveal:not([data-in]) {
+    transform: translateY(44px);
+  }
+  /* crisp red outline while it's a wireframe, settling to grey once the content is in */
+  .pf-reveal .pf-cut-ring::before {
+    transition: background-color 0.6s ease;
+    transition-delay: calc(var(--pf-i, 0) * 110ms + 0.55s);
+  }
+  .pf-reveal:not([data-in]) .pf-cut-ring::before {
+    background: #910011;
+  }
+  /* the content itself comes into focus */
+  .pf-reveal .pf-reveal-content {
+    transition:
+      opacity 0.7s ease,
+      filter 0.8s ease;
+    transition-delay: calc(var(--pf-i, 0) * 110ms + 0.35s);
+  }
+  .pf-reveal:not([data-in]) .pf-reveal-content {
+    opacity: 0;
+    filter: blur(10px);
   }
 }

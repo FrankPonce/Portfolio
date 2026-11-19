@@ -41,12 +41,19 @@ function Portrait({ className }: { className: string }) {
         alt=""
         aria-hidden="true"
         className="pointer-events-none absolute -top-[20%] -left-[10%] w-[116%] max-w-none select-none [mask-image:linear-gradient(to_bottom,black_60%,transparent)]"
-        src="/images/hero-brush.png"
+        decoding="async"
+        fetchPriority="high"
+        height={766}
+        src="/images/hero-brush.webp"
+        width={1000}
       />
       <img
         alt={`${profile.name} portrait`}
         className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
+        fetchPriority="high"
+        height={407}
         src={profile.heroPortrait}
+        width={525}
       />
     </div>
   );
@@ -57,7 +64,7 @@ export function Hero() {
     <section className="scroll-mt-[var(--pf-nav-height,4rem)]" id="home">
       <header className="relative z-0 w-full overflow-hidden bg-pf-surface lg:-mt-20">
         <div aria-hidden="true" className="absolute inset-0">
-          <img alt="" className="size-full object-cover" src={profile.heroBackground} />
+          <img alt="" className="size-full object-cover" decoding="async" src={profile.heroBackground} />
           <div className="absolute inset-0" style={{ backgroundImage: "var(--pf-hero-gradient)" }} />
         </div>
 

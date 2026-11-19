@@ -3,6 +3,8 @@ import type { Project } from "@/data/portfolio";
 import { Breakdown } from "./Breakdown";
 import { Icon } from "./Icons";
 import { OutcomeCard } from "./OutcomeCard";
+import { ProjectLinks } from "./ProjectLinks";
+import { LazyFrame } from "./Loading";
 import { ResultsChart } from "./ResultsChart";
 import { metaParts } from "@/lib/project";
 import { Tag, btnBase, btnGhost, btnMd, btnOutline } from "./ui";
@@ -52,6 +54,7 @@ export function ProjectPage({ project: p }: { project: Project }) {
                 </Tag>
               ))}
             </div>
+            <ProjectLinks project={p} size="md" />
           </div>
         </div>
       </section>
@@ -117,6 +120,18 @@ export function ProjectPage({ project: p }: { project: Project }) {
           <div className="mx-auto flex w-full max-w-[1280px] flex-col gap-8">
             <h2 className={`${h2} max-w-[24ch]`}>{p.results.headline}</h2>
             <ResultsChart results={p.results} />
+          </div>
+        </section>
+      )}
+
+      {/* LinkedIn post about the project */}
+      {p.linkedinPost && (
+        <section className={sectionCls}>
+          <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center gap-6">
+            <h2 className={h2}>On LinkedIn</h2>
+            <div className="relative h-[627px] w-full max-w-[504px] overflow-hidden rounded-pf-md border border-pf-border bg-white">
+              <LazyFrame label="Loading post" src={p.linkedinPost} title={`LinkedIn post about ${p.shortTitle ?? p.title}`} />
+            </div>
           </div>
         </section>
       )}

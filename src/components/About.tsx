@@ -139,13 +139,18 @@ export function About() {
         <div className="flex w-full flex-col gap-10 lg:flex-row lg:items-start">
           {/* On mobile the left column dissolves (contents) so Experience can sit between the photo card and Skills. */}
           <div className="contents lg:flex lg:w-full lg:max-w-[427px] lg:shrink-0 lg:flex-col lg:gap-6">
-          <aside className="relative order-1 flex w-full max-w-[427px] flex-col lg:order-none lg:max-w-none gap-6 overflow-hidden rounded-pf-lg bg-pf-surface">
-            <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-              <img alt="" decoding="async" loading="lazy" className="absolute inset-0 size-full object-cover" src={profile.profilePicture} />
-              <div className="absolute inset-0 bg-[image:var(--pf-hero-gradient)]" />
+          <aside className="pf-cut pf-cut-ring relative order-1 flex w-full max-w-[427px] flex-col gap-6 bg-pf-surface [--pf-cut-stroke:var(--pf-border)] lg:order-none lg:max-w-none">
+            {/* Logo fills the top square; its bottom fades into the card. */}
+            <div className="relative aspect-square w-full overflow-hidden bg-[#05070a]">
+              <img
+                alt={`${profile.name} logo`}
+                className="absolute inset-0 size-full object-contain"
+                decoding="async"
+                loading="lazy"
+                src={profile.profilePicture}
+              />
+              <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-b from-transparent to-pf-surface" />
             </div>
-            <span className="sr-only">{profile.name} portrait</span>
-            <div className="relative aspect-square w-full" />
             <div className="relative flex w-full flex-col items-center gap-4 pb-6">
               <ContactLine icon="envelope" label={c.email} href={`mailto:${c.email}`} />
               <ContactLine icon="linkedin" label="LinkedIn Profile" href={c.linkedin} />
@@ -170,11 +175,21 @@ export function About() {
           </div>
 
           <div className="order-2 flex min-w-0 flex-1 flex-col gap-6 lg:order-none">
-            <p className="w-full font-medium font-pf-display text-lg text-pf-text-subtle leading-6 tracking-[-0.5px] md:text-[22px] md:leading-7 md:tracking-[-1px]">
+            <p className="w-full whitespace-pre-line font-medium font-pf-display text-lg text-pf-text-subtle leading-6 tracking-[-0.5px] md:text-[22px] md:leading-7 md:tracking-[-1px]">
               {profile.bio}
             </p>
             <Divider />
             <BlockHeading>Experience</BlockHeading>
+            <DetailGroup
+              label="Founder"
+              icon="briefcase"
+              items={profile.experience.filter((e) => e.kind === "founder").map((e) => ({
+                title: `${e.title}, ${e.company}`,
+                subtitle: e.dates,
+                logo: e.logo,
+                description: e.description,
+              }))}
+            />
             <DetailGroup label="Externships" icon="sealCheck" items={profile.externships} />
             <DetailGroup
               label="Freelancing"
