@@ -55,7 +55,7 @@ export const projectCategories: { id: ProjectCategory; title: string; blurb: str
   {
     id: "ventures",
     title: "Products & ventures",
-    blurb: "Things I'm building to put in front of real users: a store, an app and a course.",
+    blurb: "Products I'm building for real users: a private file toolkit, a clothing store, a language app and a course.",
   },
 ];
 
@@ -884,6 +884,61 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "filelynx",
+    title: "FileLynx: Private File Conversion That Runs in Your Browser",
+    shortTitle: "FileLynx",
+    category: "ventures",
+    status: "Live",
+    description:
+      "A free file toolkit for images, video, audio, PDFs, Word documents, spreadsheets, archives and fonts. Every file is converted on your own device, so nothing is uploaded and there's no account.",
+    company: { name: "Gravital Technologies", logo: "/images/logos/filelynx.svg" },
+    date: "Dec 2026",
+    tags: ["Product Design", "TypeScript", "WebAssembly", "Privacy by Design", "React", "Astro", "Playwright", "Cloudflare"],
+    heroImage: "/images/projects/filelynx-banner.svg",
+    repo: { url: "https://github.com/FrankPonce/filelynx" },
+    live: { url: "https://filelynx.app", label: "Open FileLynx" },
+    highlights: [
+      { value: "167", label: "published conversions, each with a fixture and tests" },
+      { value: "0", label: "bytes uploaded: everything runs in your tab" },
+      { value: "2", label: "decoders per check: outputs verified by a different one" },
+    ],
+    overview:
+      "Most online converters work by uploading your file to someone else's server: contracts, scans of IDs, family photos, payroll sheets. Once it's uploaded, you can't see what happens to it.\n\nFileLynx does the work where the file already is. The conversion engines are WebAssembly and JavaScript running in Web Workers inside your browser tab, so the file never leaves the device. It covers PDFs (merge, split, sign, compress), Word to PDF, a document scanner, images, a GIF studio, video and audio, spreadsheets and data, archives, fonts and QR codes, all free and without an account.",
+    accomplishment:
+      "FileLynx is live at filelynx.app, with the workspace at work.filelynx.app. A conversion is only offered once an adapter implements it, its licence is reviewed, a fixture exercises it and an automated test checks the output with a different decoder than the one that made it. 167 operations meet that bar today, and what each one loses is stated on its page.\n\nThe workspace runs under a strict Content Security Policy and loads no third-party scripts, fonts or analytics. AI agents can use the tools too, through WebMCP, an Agent Skill and llms.txt.",
+    featuredOutcome: { url: "https://filelynx.app", label: "filelynx.app", image: "/images/gallery/filelynx-site-home.webp" },
+    breakdown: [
+      {
+        title: "A workspace for any file",
+        summary: "Drop, paste or pick a file: FileLynx detects its real format and shows what it can become.",
+        image: "/images/gallery/filelynx-workspace-home.webp",
+        details:
+          "Real-format detection, a batch queue with ZIP download, \"use as input\" to chain steps, and a Ctrl K command palette that understands requests like \"png to webp\" or \"mp4 to gif\".",
+      },
+      {
+        title: "A document scanner in the browser",
+        summary: "Photograph pages or use the camera, and get a straightened, scanned-looking PDF.",
+        image: "/images/gallery/filelynx-workspace-scan.webp",
+        details:
+          "FileLynx finds the four corners of the page, straightens it and cleans it up with auto levels, greyscale or black and white. Several pages become one PDF, all without uploading anything.",
+      },
+      {
+        title: "GIF Studio",
+        summary: "Images or video to GIF, with an editor and a live player.",
+        image: "/images/gallery/filelynx-workspace-gif.webp",
+        details:
+          "Edit timing, crop, rotate, flip, add effects and captions or change single frames, then export GIF, MP4 or WebM. Reverse, boomerang, speed changes and sprite sheets are built in.",
+      },
+      {
+        title: "Tested like a product, not a demo",
+        summary: "Playwright runs every published single-file conversion through the real UI against a production build.",
+        details:
+          "Each download is checked by an independent decoder, and every result is validated (real signature, parsed header, UTF-8, JSON or XML parse) before it can be downloaded. The public site and the workspace are separate origins on Cloudflare's edge, and neither has a backend that receives files.",
+        outcome: { url: "https://github.com/FrankPonce/filelynx", label: "GitHub repository" },
+      },
+    ],
+  },
+  {
     slug: "stray-club",
     breakdown: [
       {
@@ -971,6 +1026,7 @@ export const projects: Project[] = [
   },
   {
     slug: "gradient-course",
+    archived: true,
     breakdown: [
       {
         title: "Ten training programs",
