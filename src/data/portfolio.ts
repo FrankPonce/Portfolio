@@ -976,6 +976,7 @@ export const projects: Project[] = [
     status: "Live · payments in test mode",
     description:
       "An alt, emo and y2k clothing label from Turku with its own store, built without Shopify or a framework: Stripe Checkout and webhooks, print-on-demand fulfilment in 45 countries, and a site that still loads in about a second.",
+    company: { name: "Stray Club", logo: "/images/logos/stray-club.webp" },
     date: "Nov 2026",
     tags: ["Entrepreneurship", "E-commerce", "Automation", "Privacy by Design", "Stripe", "Cloudflare", "JavaScript"],
     heroImage: "/images/projects/stray-club-banner.svg",
