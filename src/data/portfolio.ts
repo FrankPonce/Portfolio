@@ -397,7 +397,7 @@ export const projects: Project[] = [
     title: "Tasehinta: AI Decision Support for Turku Energia's Electricity Traders",
     description:
       "Winner of Turku Energia's challenge at Since AI 2026 and a top-5 finalist overall: a forecast and situation-room dashboard, built in 48 hours, that warn traders up to 10 hours ahead when the imbalance price will break away from spot, and explain why.",
-    company: { name: "Turku Energia, Since AI 2026" },
+    company: { name: "Turku Energia, Since AI 2026", logo: "/images/logos/turku-energia.webp" },
     date: "Nov 2026",
     award: "Winner of the Turku Energia challenge · Top 5 finalist overall",
     tags: ["Machine Learning", "Forecasting", "Python", "Decision Support", "Energy Markets", "Business Strategy", "Teamwork"],
@@ -549,6 +549,7 @@ export const projects: Project[] = [
     ],
     description:
       "An open-source Agent Skills suite for doing research with AI agents without fooling yourself. The researcher sets the question, scope and budget; agents plan, run and check; every claim is traced to its evidence.",
+    company: { name: "Agent Skills for Claude Code", logo: "/images/logos/claude.webp" },
     date: "Dec 2026",
     tags: ["LLM Agents", "Agent Skills", "Prompting", "Research Methods", "Reproducibility", "Claude Code", "Python"],
     heroImage: "/images/projects/prism-banner.svg",
@@ -800,7 +801,7 @@ export const projects: Project[] = [
       "Optimizing Post-Disaster Road Restoration with Reinforcement Learning: A Traveler-Behavior-Aware Approach",
     description:
       "Reinforcement learning that decides which roads to repair first after a disaster. Published in Reliability Engineering & System Safety (Elsevier).",
-    company: { name: "Honors College @ Florida International University" },
+    company: { name: "Honors College @ Florida International University", logo: "/images/logos/fiu-honors.webp" },
     date: "Dec 2025",
     tags: ["Reinforcement Learning", "Machine Learning", "Simulation", "Research", "Written Communication"],
     overview:
