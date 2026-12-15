@@ -51,9 +51,9 @@ function Portrait({ className }: { className: string }) {
         alt={`${profile.name} portrait`}
         className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
         fetchPriority="high"
-        height={407}
+        height={893}
         src={profile.heroPortrait}
-        width={525}
+        width={1152}
       />
     </div>
   );
