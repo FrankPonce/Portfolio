@@ -50,7 +50,7 @@ export const projectCategories: { id: ProjectCategory; title: string; blurb: str
   {
     id: "research",
     title: "Research",
-    blurb: "Published and ongoing academic work on reinforcement learning and LLM agents.",
+    blurb: "Published and ongoing work on reinforcement learning, LLM agents and neuro-symbolic AI.",
   },
   {
     id: "ventures",
@@ -144,7 +144,7 @@ export const profile = {
   headline: "Building AI agents and data products that turn messy data into decisions",
   intro:
     "Data science master's student (Erasmus Mundus EDISS) who builds AI agents, data pipelines and dashboards, tests them properly, and ties them to real business decisions.",
-  bio: "I'm Frank, a data science master's student in the Erasmus Mundus EDISS programme at Åbo Akademi University in Finland, with a BS in Computer Science (Magna Cum Laude) from FIU. I build AI agents, data pipelines and dashboards, and I care about the part most demos skip: measuring whether they're right.\n\nSo far I've won Turku Energia's forecasting challenge at Since AI 2026 (top 5 overall), built AI agents for market and competitor intelligence for Wayfair and rebuilt them as Market Scout, built a trust layer that crash-tests and signs AI agents on the open agentic web, and evaluated conversational and multimodal AI models at Invisible Technologies and Outlier.\n\nOn the research side, I've published on reinforcement learning for post-disaster road restoration and I'm now working with the University of L'Aquila on LLM agents for energy-aware software refactoring. I want to help organisations use data and AI to make better decisions: spotting market shifts earlier, understanding competitors and rethinking how teams work with AI.",
+  bio: "I'm Frank, a data science master's student in the Erasmus Mundus EDISS programme at Åbo Akademi University in Finland, with a BS in Computer Science (Magna Cum Laude) from FIU. I build AI agents, data pipelines and dashboards, and I care about the part most demos skip: measuring whether they're right.\n\nSo far I've won Turku Energia's forecasting challenge at Since AI 2026 (top 5 overall), built AI agents for market and competitor intelligence for Wayfair and rebuilt them as Market Scout, built a trust layer that crash-tests and signs AI agents on the open agentic web, and evaluated conversational and multimodal AI models at Invisible Technologies and Outlier.\n\nOn the research side, I've published on reinforcement learning for post-disaster road restoration and I'm now working with the University of L'Aquila on LLM agents for energy-aware software refactoring. I also build open tools for doing research with AI agents rigorously: PRISM, an Agent Skills suite that keeps every claim tied to its evidence, and REI II, a neuro-symbolic architecture I study with frozen experiments and published negative results. I want to help organisations use data and AI to make better decisions: spotting market shifts earlier, understanding competitors and rethinking how teams work with AI.",
   worksIntro:
     "Grouped by area, with the key numbers, the code and the live version on every card. Click a card for the full case study, with the real deliverables embedded.",
 
@@ -174,13 +174,6 @@ export const profile = {
   resumeUrl: "/cv.pdf",
 
   externships: [
-    {
-      title: "Pfizer: AI document intelligence for pharmaceutical PDFs",
-      subtitle: "Externship via Extern · In progress",
-      logo: "/images/logos/pfizer.webp",
-      description:
-        "Prototyping an AI pipeline that turns scanned pharmaceutical vendor documents into structured, searchable data with OCR, LLMs and retrieval-augmented generation.",
-    },
     {
       title: "Wayfair: AI agents for category intelligence",
       subtitle: "Externship via Extern · Completed Aug 2026",
@@ -542,34 +535,48 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "pfizer-advanced-ai-powered-document-insights-data-extraction-externship",
-    shortTitle: "Pfizer: AI document intelligence",
+    slug: "prism",
+    title: "PRISM: Agent Skills for Evidence-Governed AI-Assisted Research",
+    shortTitle: "PRISM: doing research with AI agents",
     category: "agents",
+    status: "v0.1 · Open source",
+    repo: { url: "https://github.com/FrankPonce/prism" },
+    bannerFit: "contain",
     highlights: [
-      { value: "OCR", label: "first, after auditing a real vendor file" },
-      { value: "RAG", label: "to ask documents questions" },
-      { value: "10 wk", label: "Pfizer programme via Extern" },
+      { value: "10", label: "Agent Skills for Claude Code, Codex and other hosts" },
+      { value: "140", label: "tests that corrupt research artifacts on purpose" },
+      { value: "1", label: "rule: evidence outranks agent consensus" },
     ],
-    title: "Pfizer: AI Document Intelligence for Pharmaceutical PDFs",
     description:
-      "Prototyping an AI pipeline that turns scanned pharmaceutical vendor documents into structured, searchable data, using OCR, LLMs and retrieval-augmented generation.",
-    company: { name: "Pfizer", logo: "/images/logos/pfizer.webp" },
-    verified: true,
-    inProgress: true,
-    tags: ["LLMs", "RAG", "Python", "Document AI", "OCR"],
-    heroImage: "/images/projects/pfizer.webp",
+      "An open-source Agent Skills suite for doing research with AI agents without fooling yourself. The researcher sets the question, scope and budget; agents plan, run and check; every claim is traced to its evidence.",
+    date: "Dec 2026",
+    tags: ["LLM Agents", "Agent Skills", "Prompting", "Research Methods", "Reproducibility", "Claude Code", "Python"],
+    heroImage: "/images/projects/prism-banner.svg",
     overview:
-      "Pharmaceutical suppliers send quality, compliance and technical documents as PDFs, often scanned with no machine-readable text. In this 10-week Pfizer program, run through Extern, I'm prototyping the pipeline that makes them usable: OCR and layout-aware extraction in Python, document classification and routing, and retrieval-augmented generation so people can ask a document questions instead of reading it end to end.",
+      "AI agents can now plan studies, read the literature, run analyses and write the report, which makes it very easy to produce research that looks rigorous and isn't. PRISM (Protocol for Rigorous Investigation and Scientific Methodology) is a portable Agent Skills suite that keeps a human in charge and keeps the agents honest.\n\nThe human research director decides the question, scope, spending and publication. Agents in separate roles (strategist, engineer, auditor, evaluator) plan, build, run and check. Every claim carries an evidence label, and evidence outranks agent agreement. It works across disciplines, including qualitative, historical and field research, not only machine learning, and installs into Claude Code, Codex or any host that follows the Agent Skills specification.",
     accomplishment:
-      "The first stage is done: I audited a real vendor document file, sorted it into quality, compliance and technical documents, catalogued the date formats an extractor will have to handle, and found that its pages had no machine-readable text, which made OCR the first step of the pipeline.",
+      "v0.1 ships ten skills: a core orchestrator plus specialists for planning, literature, analysis, audit, reproduction, recursive research, mentoring, cloud-spend guarding and reporting, with six tutorials and worked examples.\n\nThe tooling is plain Python with 140 tests that deliberately tamper with research artifacts: edited frozen files, preregistration written after the run, fabricated or non-supporting citations, train/test leaks, tuning against a sealed test set, unapproved spending and prompt-injected instructions. Whether PRISM actually improves research outcomes is untested, and the README says so: a preregistered comparison against no skill, unstructured multi-agent work and ARIS is written but not yet run.",
     breakdown: [
       {
-        title: "Auditing a pharmaceutical vendor file",
-        summary:
-          "Mapped what a real vendor file contains before automating anything: document types, date formats and whether the text is machine-readable.",
+        title: "The research cycle",
+        summary: "Plan, run, analyse, audit, reassess, decide, around a human research director.",
+        image: "/images/projects/prism-research-cycle.svg",
         details:
-          "I classified each document as quality, compliance or technical, catalogued every date format so the extractor can normalise them, and confirmed the pages were scanned images without a text layer, so OCR has to run before any structured extraction.",
-        image: "/images/projects/pfizer-step-1.webp",
+          "Each milestone gets an independent audit, a reassessment and an update of the gap registry, then ends in an explicit decision: continue, redirect, terminate or escalate to the human. Iteration and cost budgets, stall and duplicate detection, and human approval for strategic changes are enforced by scripts, not left to good intentions.",
+      },
+      {
+        title: "Every claim is evidence-labelled",
+        summary: "From anecdote to independent replication, so nobody mistakes a demo for a result.",
+        image: "/images/projects/prism-evidence-levels.svg",
+        details:
+          "A claim ledger ties each statement to its source and evidence level. Structural checks catch citations that don't support the claim, quotes missing from the source, drifted or misrounded numbers and 'independent' confirmations that aren't. The same model in a fresh context does not count as independent verification.",
+      },
+      {
+        title: "Guardrails that run, not just rules on a page",
+        summary: "Freeze locks, sealed test sets, spend caps and Claude Code hooks that block before damage is done.",
+        details:
+          "Hashing and freeze locks detect changes to frozen data and preregistrations; an append-only journal and blind assessments catch edits after the fact. On Claude Code, optional hooks block reads of sealed data and unapproved paid compute, and restore project context after compaction. Its limits are listed plainly: hashing detects change but can't stop an agent reading sealed data; only custody does.",
+        outcome: { url: "https://github.com/FrankPonce/prism", label: "GitHub repository" },
       },
     ],
   },
@@ -880,6 +887,54 @@ export const projects: Project[] = [
         image: "/images/projects/green-measure.svg",
         details:
           "The refactored system runs the same workloads as the pre-refactoring baseline, repeated, and we compare energy per request, CPU, latency and throughput, and how closely the agents' choices match expert manual refactoring.",
+      },
+    ],
+  },
+  {
+    slug: "rei-ii",
+    title: "REI II: Recursive Evolving Intelligence",
+    shortTitle: "REI II: neuro-symbolic intelligence on a phone",
+    category: "research",
+    status: "Ongoing · Independent research",
+    repo: { url: "https://github.com/FrankPonce/rei-ii" },
+    bannerFit: "contain",
+    highlights: [
+      { value: "74 / 83", label: "held-out CLINC150 targets, vs 46 for a 1.7B LLM" },
+      { value: "2 vs 513", label: "wrong routes, typed parser vs LLM" },
+      { value: "40.5 µs", label: "parse time on a Galaxy S21 Ultra" },
+    ],
+    description:
+      "An independent research project on a resource-efficient neuro-symbolic architecture: knowledge graphs, belief revision and a small neural encoder that only proposes, running offline on a phone. Frozen experiments, evidence-labelled results and published negatives.",
+    date: "2026",
+    inProgress: true,
+    tags: ["Neuro-Symbolic AI", "Knowledge Graphs", "Continual Learning", "Research Methods", "Kotlin", "Python", "On-Device AI"],
+    heroImage: "/images/projects/rei-ii-banner.svg",
+    overview:
+      "REI II asks whether a small neuro-symbolic system can acquire, retain and transfer new problem-solving capabilities through experience, without large language models or retraining that a phone can't run. Symbolic components decide every action: a typed parser, a knowledge graph with truth maintenance, belief revision, bounded planning and independent verification. A 23 MB INT8 encoder only proposes candidates, which the symbolic side checks.\n\nIts practical testbed is Automata, an offline-first Android assistant, where the mechanisms meet real requests, real latency budgets and no network.",
+    accomplishment:
+      "On held-out halves of public datasets, the typed parser routed 74 of 83 CLINC150 targets with 2 wrong activations, against 46 of 83 and 513 wrong routes for a 1.7B-parameter language model, and reached 84/204 strict task success on MASSIVE against 35/204. On the phone it parses in 40.5 µs.\n\nThe method matters as much as the numbers: experiments are frozen before they run, every figure carries an evidence class (development, runtime, external), a second AI audits commits, and a human custodian holds a sealed benchmark the implementer never sees. Negative results get equal weight, such as finding that the encoder scores \"including\" against \"excluding\" at 0.983 similarity and can't verify meaning on its own.",
+    breakdown: [
+      {
+        title: "How the research is run",
+        summary: "Reproduce before extending, freeze then run once, split before looking, count outcomes not intents.",
+        image: "/images/projects/rei-ii-scientific-method.svg",
+        details:
+          "Development seeds fix the harness; fresh reporting seeds run once after a recorded freeze commit. Datasets are split by position, id parity or pinned hash before anything is looked at. Correct actions, safe failures (asking or abstaining) and wrong actions are counted separately, because a right operation with a lost condition is still a wrong action.",
+      },
+      {
+        title: "Routing against a small LLM",
+        summary: "74/83 held-out targets with 2 wrong routes, vs 46/83 and 513 for LFM3-1.7B.",
+        image: "/images/projects/rei-ii-routing-results.svg",
+        details:
+          "On a pre-declared sample with native tool calling, the LLM reached 59/83 with 48 wrong routes against the parser's 74/83 with none (p = 0.008). These are external results on public data held out by a split fixed in advance, though not independently authored.",
+      },
+      {
+        title: "A published negative: BABEL-0",
+        summary: "Similarity finds the right concept but can't verify meaning, so retrieval and verification must be separate.",
+        image: "/images/projects/rei-ii-babel0-results.svg",
+        details:
+          "Four grounding approaches were compared on 58 requests written before any of them ran, including minimal pairs and must-not-act controls. Existing pipelines silently dropped unseen exclusions (6/6 wrong actions). That negative result became the next hypothesis: BABEL-1 trains a separate verifier and error-type classifier on the frozen encoder.",
+        outcome: { url: "https://github.com/FrankPonce/rei-ii", label: "GitHub repository" },
       },
     ],
   },

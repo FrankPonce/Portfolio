@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-label="The REI II research loop: question, reproduce, design, freeze, measure, audit, report, next hypothesis; with a sealed custodian-held evaluation.">
+<rect width="1280" height="600" rx="14" fill="#0d1117"/>
+<text x="40" y="52" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#e6edf3" text-anchor="start" >How REI II does science</text>
+<text x="40" y="82" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="400" fill="#9da7b3" text-anchor="start" >Every experiment runs this loop. The worked example on the right is BABEL-0 (15 Dec 2026).</text>
+<rect x="40" y="116" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="116" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="138" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >1  Question</text>
+<text x="60" y="157" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >a falsifiable hypothesis</text>
+<line x1="400" y1="141.0" x2="440" y2="141.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="147.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >Can MiniLM grounding fix unseen paraphrases?</text>
+<rect x="40" y="174" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="174" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >2  Reproduce</text>
+<text x="60" y="215" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >rerun the prior result first</text>
+<line x1="400" y1="199.0" x2="440" y2="199.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="205.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >PLAN-1 0.117 reproduced; a drifted ablation found</text>
+<rect x="40" y="232" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="232" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="254" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >3  Design</text>
+<text x="60" y="273" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >baselines, ablations, controls</text>
+<line x1="400" y1="257.0" x2="440" y2="257.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="263.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >6 arms · minimal pairs · must-not-act cases</text>
+<rect x="40" y="290" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="290" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="312" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >4  Freeze</text>
+<text x="60" y="331" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >commit harness, then run once</text>
+<line x1="400" y1="315.0" x2="440" y2="315.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="321.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >dev set written before any arm ran</text>
+<rect x="40" y="348" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="348" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="370" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >5  Measure</text>
+<text x="60" y="389" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >correct · safe fail · wrong</text>
+<line x1="400" y1="373.0" x2="440" y2="373.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="379.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >IR-exact AND outcome; candidate recall apart</text>
+<rect x="40" y="406" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="406" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="428" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >6  Audit</text>
+<text x="60" y="447" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >an independent AI reviewer</text>
+<line x1="400" y1="431.0" x2="440" y2="431.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="437.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >Astra audit of BABEL-0: pending</text>
+<rect x="40" y="464" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="464" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="486" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >7  Report</text>
+<text x="60" y="505" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >negatives with equal weight</text>
+<line x1="400" y1="489.0" x2="440" y2="489.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="495.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >6/6 dropped exclusions; cosine 0.983</text>
+<rect x="40" y="522" width="360" height="50" rx="10" fill="#161b22" stroke="#21262d"/>
+<rect x="40" y="522" width="5" height="50" rx="2" fill="#a5b4fc"/>
+<text x="60" y="544" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="600" fill="#e6edf3" text-anchor="start" >8  Next hypothesis</text>
+<text x="60" y="563" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="13" font-weight="400" fill="#9da7b3" text-anchor="start" >a new revision, never an edit</text>
+<line x1="400" y1="547.0" x2="440" y2="547.0" stroke="#21262d" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="452" y="553.0" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#e6edf3" text-anchor="start" >BABEL-1: separate verifier + repair</text>
+<path d="M40 547.0 H22 V141.0 H36" fill="none" stroke="#7c8cf8" stroke-width="2"/>
+<path d="M30 136.0 L38 141.0 L30 146.0" fill="none" stroke="#7c8cf8" stroke-width="2"/>
+<rect x="900" y="116" width="340" height="228" rx="12" fill="#161b22" stroke="#7c8cf8" stroke-dasharray="6 5"/>
+<text x="920" y="150" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="start" >Sealed evaluation (GEN-1)</text>
+<text x="920" y="182" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >The custodian (Frank) writes held-out</text>
+<text x="920" y="206" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >items outside the repository.</text>
+<text x="920" y="230" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >The implementer never sees them;</text>
+<text x="920" y="254" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >only aggregates and opaque failure</text>
+<text x="920" y="278" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >ids come back. An inspected item is</text>
+<text x="920" y="302" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >retired to development use.</text>
+<rect x="900" y="364" width="340" height="200" rx="12" fill="#161b22" stroke="#21262d"/>
+<text x="920" y="398" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#e6edf3" text-anchor="start" >Who does what</text>
+<text x="920" y="434" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#a5b4fc" text-anchor="start" >Frank</text>
+<text x="1004" y="434" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#9da7b3" text-anchor="start" >questions, hypotheses, decisions</text>
+<text x="920" y="464" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#a5b4fc" text-anchor="start" >Claude</text>
+<text x="1004" y="464" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#9da7b3" text-anchor="start" >implements, runs, drafts</text>
+<text x="920" y="494" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#a5b4fc" text-anchor="start" >Astra</text>
+<text x="1004" y="494" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#9da7b3" text-anchor="start" >audits commits and claims</text>
+<text x="920" y="524" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="600" fill="#a5b4fc" text-anchor="start" >Evidence</text>
+<text x="1004" y="524" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#9da7b3" text-anchor="start" >labelled D / E / R / H / I</text>
+</svg>

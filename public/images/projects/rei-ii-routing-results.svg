@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 300" width="1280" height="300" role="img" aria-label="Held-out CLINC150 routing: REI II parser 74 of 83 with 2 wrong routes; LFM3 46 of 83 with 513 wrong routes.">
+<rect width="1280" height="300" rx="14" fill="#0d1117"/>
+<text x="40" y="46" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="24" font-weight="700" fill="#e6edf3" text-anchor="start" >Held-out CLINC150 routing: typed parser vs a local 1.7B LM</text>
+<text x="40" y="74" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="400" fill="#9da7b3" text-anchor="start" >Half B: 83 target requests, 1,467 non-targets. External data, positional hold-out (not independently authored).</text>
+<text x="40" y="112" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start" >Targets routed correctly (of 83)</text>
+<text x="40" y="152" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >REI II parser v1</text>
+<rect x="240" y="136" width="294.2" height="22" rx="4" fill="#338ced"/>
+<text x="542.2168674698795" y="152" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" >74</text>
+<text x="40" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >LFM3-1.7B, fixed prompt</text>
+<rect x="240" y="180" width="182.9" height="22" rx="4" fill="#338ced"/>
+<text x="430.89156626506025" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" >46</text>
+<text x="40" y="240" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >LFM3-1.7B, native tools*</text>
+<rect x="240" y="224" width="234.6" height="22" rx="4" fill="#338ced"/>
+<text x="482.5783132530121" y="240" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" >59</text>
+<text x="660" y="112" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="600" fill="#e6edf3" text-anchor="start" >Wrong routes (lower is better)</text>
+<text x="660" y="152" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >REI II parser v1</text>
+<rect x="860" y="136" width="2.0" height="22" rx="4" fill="#e76624"/>
+<text x="870" y="152" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" >2</text>
+<text x="660" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >LFM3-1.7B, fixed prompt</text>
+<rect x="860" y="180" width="325.6" height="22" rx="4" fill="#e76624"/>
+<text x="1193.5576923076924" y="196" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" >513</text>
+<text x="660" y="240" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#9da7b3" text-anchor="start" >LFM3-1.7B, native tools*</text>
+<rect x="860" y="224" width="30.5" height="22" rx="4" fill="#e76624"/>
+<text x="898.4615384615385" y="240" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#e6edf3" text-anchor="start" >48</text>
+<text x="40" y="282" font-family="'Segoe UI', Inter, 'Helvetica Neue', Arial, sans-serif" font-size="12.5" font-weight="400" fill="#6e7781" text-anchor="start" >* native tool calling on a pre-declared sample of 83 targets + 300 non-targets (parser on the same sample: 74/83, 0 wrong; p = 0.008). Source: research/rei2/compete/README.md</text>
+</svg>
