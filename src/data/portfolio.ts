@@ -175,6 +175,13 @@ export const profile = {
 
   externships: [
     {
+      title: "Reggie Stephens Foundation: AI strategy consulting",
+      subtitle: "Externship via Extern · In progress",
+      logo: "/images/logos/rsf.webp",
+      description:
+        "Benchmarking the foundation against similar nonprofits and building RSF Intelligence, an AI workspace that finds funders, checks the evidence and drafts the outreach.",
+    },
+    {
       title: "Wayfair: AI agents for category intelligence",
       subtitle: "Externship via Extern · Completed Aug 2026",
       logo: "/images/logos/wayfair.webp",
@@ -606,23 +613,33 @@ export const projects: Project[] = [
     title: "RSF Intelligence: AI Funder Research for the Reggie Stephens Foundation",
     shortTitle: "RSF Intelligence",
     category: "agents",
-    status: "In use · Private",
+    status: "Live · Externship",
+    verified: true,
+    inProgress: true,
+    repo: { url: "https://github.com/FrankPonce/rsf-intelligence" },
+    live: { url: "https://rsf-intelligence-demo.vercel.app", label: "Live demo" },
     highlights: [
       { value: "15,444", label: "tax returns read in one research run" },
       { value: "74", label: "funders investigated one by one" },
       { value: "344", label: "AI claims rejected by code for lack of evidence" },
     ],
     description:
-      "A private workspace that tells a small foundation who to approach next, through whom and on what evidence. AI reads tax returns and funder websites, code checks every quote, and a person decides.",
-    company: { name: "Reggie Stephens Foundation" },
+      "A workspace that tells a small foundation who to approach next, through whom and on what evidence. AI reads tax returns and funder websites, code checks every quote, and a person decides.",
+    company: { name: "Reggie Stephens Foundation", logo: "/images/logos/rsf.webp" },
     date: "Dec 2026",
     tags: ["AI Agents", "Nonprofit Fundraising", "Evidence Checking", "TypeScript", "Next.js", "Postgres", "MapLibre"],
     heroImage: "/images/projects/rsf-banner.webp",
     overview:
-      "A small foundation has no time to read hundreds of funder websites, and a spreadsheet doesn't say who to call on Monday. I'm building RSF Intelligence during my externship with the Reggie Stephens Foundation to answer one question: who should we approach next, through whom, for what, and on what evidence?\n\nIt finds funders, reads their tax returns and websites, works out whether the foundation qualifies, looks for someone it already knows there, and drafts the email. Nothing is sent automatically: drafts open in the user's own mail app.",
+      "A small foundation has no time to read hundreds of funder websites, and a spreadsheet doesn't say who to call on Monday. I'm building RSF Intelligence during my AI strategy consulting externship with the Reggie Stephens Foundation, which creates opportunities for young people, to answer one question: who should we approach next, through whom, for what, and on what evidence?\n\nIt finds funders, reads their tax returns and websites, works out whether the foundation qualifies, looks for someone it already knows there, and drafts the email. Nothing is sent automatically: drafts open in the user's own mail app.",
     accomplishment:
-      "In the research run of 22 December 2026 it looked at 18,058 California grantmakers, read 15,444 tax returns and found 624 that give in Santa Cruz or Monterey County. It then investigated 74 funders over 645 web pages, and settled or gave a next step to 109 of 140 open eligibility rules, leaving 31 for a person to ask about.\n\nThese are research leads, not confirmed grants: nobody at a funder has verified them yet. The code and data are private because they belong to a working fundraising effort, so the screenshots here use fictional demo data.",
+      "In the research run of 22 December 2026 it looked at 18,058 California grantmakers, read 15,444 tax returns and found 616 that give in Santa Cruz or Monterey County. It then investigated 74 funders over 645 web pages, and settled or gave a next step to 109 of 140 open eligibility rules, leaving 31 for a person to ask about.\n\nThese are research leads, not confirmed grants: nobody at a funder has verified them yet. The live demo and the screenshots here use fictional funders and people.",
     breakdown: [
+      {
+        title: "Starting with the fundraising landscape",
+        summary: "Compared the foundation with three similar nonprofits before building anything.",
+        details:
+          "I compared revenue, funding mix, partnership strategy and digital presence, and recommended diversifying contributions and sharpening the impact metrics. I also listed what the foundation's public information leaves unclear, such as program outcomes and finances.",
+      },
       {
         title: "Every prospect on a map",
         summary: "Foundations, companies and events on a terrain map, as a network or as a list, with a file on each.",
@@ -636,6 +653,13 @@ export const projects: Project[] = [
         image: "/images/gallery/rsf-network.webp",
         details:
           "Every funder it reads gets an answer: already knows the foundation, a way in, or a cold start. Documented links are drawn differently from possible ones. All names in the screenshot are fictional.",
+      },
+      {
+        title: "Ideas with a reason to call",
+        summary: "What the foundation could do for each funder, scored from 0 to 100, with who to contact and what to do first.",
+        image: "/images/gallery/rsf-ideas.webp",
+        details:
+          "It looks for public reasons to call, such as an anniversary, and drops ideas that the funder's own rules or the hours of work don't support. The score is an order to look at things in, not a chance of success. Everyone in the screenshot is fictional.",
       },
       {
         title: "AI reads, code checks",
