@@ -146,7 +146,7 @@ export const profile = {
     "Data science master's student (Erasmus Mundus EDISS) who builds AI agents, data pipelines and dashboards, tests them properly, and ties them to real business decisions.",
   bio: "I'm Frank, a data science master's student in the Erasmus Mundus EDISS programme at Åbo Akademi University in Finland, with a BS in Computer Science (Magna Cum Laude) from FIU. I build AI agents, data pipelines and dashboards, and I care about the part most demos skip: measuring whether they're right.\n\nSo far I've won Turku Energia's forecasting challenge at Since AI 2026 (top 5 overall), built AI agents for market and competitor intelligence for Wayfair and rebuilt them as Market Scout, built a trust layer that crash-tests and signs AI agents on the open agentic web, and evaluated conversational and multimodal AI models at Invisible Technologies and Outlier.\n\nOn the research side, I've published on reinforcement learning for post-disaster road restoration and I'm now working with the University of L'Aquila on LLM agents for energy-aware software refactoring. I also build open tools for doing research with AI agents rigorously: PRISM, an Agent Skills suite that keeps every claim tied to its evidence, and REI II, a neuro-symbolic architecture I study with frozen experiments and published negative results. I want to help organisations use data and AI to make better decisions: spotting market shifts earlier, understanding competitors and rethinking how teams work with AI.",
   worksIntro:
-    "Grouped by area, with the key numbers, the code and the live version on every card. Click a card for the full case study, with the real deliverables embedded.",
+    "Grouped by area, with the key numbers on every card, plus the code and the live version wherever they're public. Click a card for the full case study, with the real deliverables embedded.",
 
   /** Little pill above the headline. Set to undefined to hide it. */
   badge: { label: "🏆 Winner, Turku Energia challenge at Since AI 2026" } as
@@ -468,7 +468,74 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "nordgrid",
+    title: "NORDGRID: An Interactive Laboratory for the Nordic Power System",
+    shortTitle: "NORDGRID",
+    category: "data",
+    status: "Live",
+    repo: { url: "https://github.com/FrankPonce/NORDGRID" },
+    live: { url: "https://nord-grid.vercel.app", label: "Live demo" },
+    highlights: [
+      { value: "1.5M", label: "measurements, each stamped with when it became public" },
+      { value: "277k", label: "forecast values scored against what happened" },
+      { value: "39", label: "MCP tools on the same services as the app" },
+    ],
+    description:
+      "Switch off a nuclear reactor or double the wind, and see the modelled electricity price in Finland, what it does to a village sharing solar and batteries, and what it adds to one home's bill.",
+    date: "Dec 2026",
+    tags: ["Forecasting", "Optimisation", "Energy Markets", "Python", "MCP", "React", "Three.js", "FastAPI"],
+    heroImage: "/images/projects/nordgrid-banner.webp",
+    overview:
+      "Power prices now change every 15 minutes, and advice about batteries, solar panels and contracts rarely shows its assumptions or how often it has been right. NORDGRID puts the market, the forecasts and the home in one place, so you can test a decision before paying for it.\n\nYou see it as one continuous zoom: from a 3D map of the Nordics lit by its prices, into a village at night, into your own house. Underneath are a market model, a battery and appliance optimiser, and forecasts scored against real outcomes. The web app, the REST API and AI agents all call the same services, so they get the same numbers.",
+    accomplishment:
+      "NORDGRID is live on real data, in English and Finnish. I built all of it: the data archive, the market model, the optimiser with a separate program that checks every plan, the forecasts, the API and MCP server, and the 3D web app. It has 239 automated tests, 66 of them in a real browser.\n\nA model counts as better only when the whole 95 % interval of the difference is on its side. My national demand forecast averaged a slightly lower error than Fingrid's own, but it doesn't clear that bar, so I report it as too close to call. It's a research project and advisory only: it controls no devices, and the savings it shows are simulations.",
+    featuredOutcome: { url: "https://nord-grid.vercel.app", label: "Live demo", wide: true, embed: true },
+    results: {
+      headline: "Two clear wins over the baselines, and one too close to call",
+      note: "Average error on 2026 periods the models had not been fitted to; lower is better. Each row has its own comparison, named beside it. The demand difference is not statistically clear.",
+      baselineLabel: "Comparison",
+      modelLabel: "NORDGRID",
+      rows: [
+        { metric: "Day-ahead price", detail: "€/MWh, against \"same price as yesterday\"", baseline: 37.2, model: 31.1, decimals: 1 },
+        { metric: "Small solar output", detail: "kWh per site and hour, against a simple baseline", baseline: 0.331, model: 0.128, decimals: 3 },
+        { metric: "National demand", detail: "MW, against Fingrid's forecast: too close to call", baseline: 332, model: 322, decimals: 0 },
+      ],
+    },
+    breakdown: [
+      {
+        title: "A market you can change",
+        summary: "Change wind, nuclear, demand or borders and see the modelled price, CO₂ and household bill.",
+        image: "/images/gallery/nordgrid-market.webp",
+        details:
+          "A linear program meets Finland's demand from its power plants and the cables to four neighbouring price areas. The price comes out of the solution, so removing a reactor changes it for a reason you can trace. Neighbours' prices are inputs and stay as they were. The screenshot uses synthetic demo data.",
+      },
+      {
+        title: "A village that shares",
+        summary: "Build a village in 3D, run its homes alone or together, and split the gain four ways.",
+        image: "/images/gallery/nordgrid-village.webp",
+        details:
+          "The solver schedules batteries, cars and appliances for the lowest cost, and separate code then checks every physical limit. A market scenario carries into the village and the house with the same day and settings. The screenshot uses synthetic demo data.",
+      },
+      {
+        title: "Is a battery or a solar roof worth buying?",
+        summary: "A full year replayed at quarter-hour steps, without the battery ever seeing the future.",
+        image: "/images/gallery/nordgrid-investment.webp",
+        details:
+          "The battery decides from published prices, its past week and its own meter, and earns from both lower bills and the grid-balancing market. For one simulated home with solar, a €6,700 battery pays back in 3.8 years at 2024 prices and 14.7 at the last 12 months' prices, so the app shows how much the answer depends on the year. The screenshot uses synthetic demo data.",
+      },
+      {
+        title: "Forecasts tested without peeking",
+        summary: "Models see only what was public at the time, and live predictions are stored before the market closes.",
+        image: "/images/gallery/nordgrid-research.webp",
+        details:
+          "Each stored prediction carries the hash of the one before it, so changing an old one shows. The Research page gives every experiment's answer, method, limits and the command that reproduces it.",
+        outcome: { url: "https://github.com/FrankPonce/NORDGRID/blob/main/docs/results.md", label: "Results and methods" },
+      },
+    ],
+  },
+  {
     slug: "vista-trade",
+    archived: true,
     shortTitle: "VistaTrade",
     category: "data",
     status: "Live",
@@ -535,7 +602,58 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "rsf-intelligence",
+    title: "RSF Intelligence: AI Funder Research for the Reggie Stephens Foundation",
+    shortTitle: "RSF Intelligence",
+    category: "agents",
+    status: "In use · Private",
+    highlights: [
+      { value: "15,444", label: "tax returns read in one research run" },
+      { value: "74", label: "funders investigated one by one" },
+      { value: "344", label: "AI claims rejected by code for lack of evidence" },
+    ],
+    description:
+      "A private workspace that tells a small foundation who to approach next, through whom and on what evidence. AI reads tax returns and funder websites, code checks every quote, and a person decides.",
+    company: { name: "Reggie Stephens Foundation" },
+    date: "Dec 2026",
+    tags: ["AI Agents", "Nonprofit Fundraising", "Evidence Checking", "TypeScript", "Next.js", "Postgres", "MapLibre"],
+    heroImage: "/images/projects/rsf-banner.webp",
+    overview:
+      "A small foundation has no time to read hundreds of funder websites, and a spreadsheet doesn't say who to call on Monday. I'm building RSF Intelligence during my externship with the Reggie Stephens Foundation to answer one question: who should we approach next, through whom, for what, and on what evidence?\n\nIt finds funders, reads their tax returns and websites, works out whether the foundation qualifies, looks for someone it already knows there, and drafts the email. Nothing is sent automatically: drafts open in the user's own mail app.",
+    accomplishment:
+      "In the research run of 22 December 2026 it looked at 18,058 California grantmakers, read 15,444 tax returns and found 624 that give in Santa Cruz or Monterey County. It then investigated 74 funders over 645 web pages, and settled or gave a next step to 109 of 140 open eligibility rules, leaving 31 for a person to ask about.\n\nThese are research leads, not confirmed grants: nobody at a funder has verified them yet. The code and data are private because they belong to a working fundraising effort, so the screenshots here use fictional demo data.",
+    breakdown: [
+      {
+        title: "Every prospect on a map",
+        summary: "Foundations, companies and events on a terrain map, as a network or as a list, with a file on each.",
+        image: "/images/gallery/rsf-explore.webp",
+        details:
+          "Each funder's file holds the next step, the people, the eligibility rules and the sources behind them. All organisations in the screenshot are fictional.",
+      },
+      {
+        title: "Who can introduce us",
+        summary: "Traces links from the foundation's own sponsors, partners and board to each funder.",
+        image: "/images/gallery/rsf-network.webp",
+        details:
+          "Every funder it reads gets an answer: already knows the foundation, a way in, or a cold start. Documented links are drawn differently from possible ones. All names in the screenshot are fictional.",
+      },
+      {
+        title: "AI reads, code checks",
+        summary: "A fact from a web page only counts if its quote is on that page, word for word.",
+        details:
+          "Numbers, names and dates also have to appear inside the quote. A second reading looks for rules the first one missed on the likely winners. In a random sample of 32 kept facts from an earlier run, read by another AI model against their quotes, 28 were fully backed, three added a detail from elsewhere on the page and one was out of date.",
+      },
+      {
+        title: "People stay in charge",
+        summary: "Research never changes a rating, the shortlist order or anything a person wrote.",
+        details:
+          "Outside drafts only use wording that a named person has cleared, and a failed eligibility rule keeps a funder off the shortlist. Staff notes, contact lists and anything marked confidential are never sent to the AI service, and students' names are never collected.",
+      },
+    ],
+  },
+  {
     slug: "prism",
+    archived: true,
     title: "PRISM: Agent Skills for Evidence-Governed AI-Assisted Research",
     shortTitle: "PRISM: doing research with AI agents",
     category: "agents",
