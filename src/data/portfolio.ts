@@ -617,7 +617,7 @@ export const projects: Project[] = [
     verified: true,
     inProgress: true,
     repo: { url: "https://github.com/FrankPonce/rsf-intelligence" },
-    live: { url: "https://rsf-intelligence-demo.vercel.app", label: "Live demo" },
+    live: { url: "https://rsf-intelligence.vercel.app/login#7a5b3ae2f3af963e54d2cede", label: "Live app" },
     highlights: [
       { value: "15,444", label: "tax returns read in one research run" },
       { value: "74", label: "funders investigated one by one" },
@@ -632,7 +632,7 @@ export const projects: Project[] = [
     overview:
       "A small foundation has no time to read hundreds of funder websites, and a spreadsheet doesn't say who to call on Monday. I'm building RSF Intelligence during my AI strategy consulting externship with the Reggie Stephens Foundation, which creates opportunities for young people, to answer one question: who should we approach next, through whom, for what, and on what evidence?\n\nIt finds funders, reads their tax returns and websites, works out whether the foundation qualifies, looks for someone it already knows there, and drafts the email. Nothing is sent automatically: drafts open in the user's own mail app.",
     accomplishment:
-      "In the research run of 22 December 2026 it looked at 18,058 California grantmakers, read 15,444 tax returns and found 616 that give in Santa Cruz or Monterey County. It then investigated 74 funders over 645 web pages, and settled or gave a next step to 109 of 140 open eligibility rules, leaving 31 for a person to ask about.\n\nThese are research leads, not confirmed grants: nobody at a funder has verified them yet. The live demo and the screenshots here use fictional funders and people.",
+      "In the research run of 22 December 2026 it looked at 18,058 California grantmakers, read 15,444 tax returns and found 616 that give in Santa Cruz or Monterey County. It then investigated 74 funders over 645 web pages, and settled or gave a next step to 109 of 140 open eligibility rules, leaving 31 for a person to ask about.\n\nThese are research leads, not confirmed grants: nobody at a funder has verified them yet. The screenshots here use fictional funders and people.",
     breakdown: [
       {
         title: "Starting with the fundraising landscape",
