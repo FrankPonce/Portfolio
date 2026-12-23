@@ -649,7 +649,7 @@ export const projects: Project[] = [
     highlights: [
       { value: "15,435", label: "tax returns read to see who gives" },
       { value: "788 → 61", label: "offers of money and help read, then put forward" },
-      { value: "674", label: "AI claims rejected by code for lack of evidence" },
+      { value: "816", label: "AI claims rejected by code for lack of evidence" },
     ],
     description:
       "A workspace that tells a small foundation who to approach next, through whom and on what evidence. AI reads tax returns, funder websites and local news, code checks every quote, and a person decides.",
