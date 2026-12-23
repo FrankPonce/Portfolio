@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">The learning loop</title><desc id="d">Learning loop, run for real in the lifelong profile without taught knowledge: REI solved two made-up tasks, triple each number and triple each number after the first. Consolidation stored their recurring parts as named library entries, one of them d_l9238e22e, triple each. A later task, keep the tripled values above 6, was solved by decomposition as filter(x greater than 6) applied to d_l9238e22e of the input. A fresh REI without the library found no answer within the same work budget.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a3adb8"/></marker><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b69cff"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f0a64b"/></marker></defs>
+<rect x="0" y="0" width="1200" height="420" rx="18" fill="#0f141b" stroke="#2f3a46"/>
+<text x="30" y="44" font-size="24" fill="#e6edf3" font-weight="800" text-anchor="start">The learning loop: a solution becomes a named piece that later solutions use</text>
+<text x="30" y="68" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">A real run (assets/scripts/learning_loop.py; lifelong profile, no taught knowledge, work budget 10 reference s per task).</text>
+<rect x="30" y="96" width="270" height="230" rx="10" fill="#2a1f12" stroke="#f0a64b" stroke-width="2"/>
+<text x="46" y="126" font-size="17" fill="#f0a64b" font-weight="800" text-anchor="start">Solve</text>
+<text x="46" y="156" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">"triple each"</text>
+<text x="46" y="174" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">and "triple each</text>
+<text x="46" y="192" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">after the first"</text>
+<rect x="44" y="230" width="242" height="70" rx="8" fill="#141b24" stroke="#2f3a46" stroke-width="1.5"/>
+<text x="56" y="258" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">map(x * 3, input)</text>
+<text x="56" y="282" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">found by deduction</text>
+<rect x="320" y="96" width="270" height="230" rx="10" fill="#0f2a27" stroke="#2dd4bf" stroke-width="2"/>
+<text x="336" y="126" font-size="17" fill="#2dd4bf" font-weight="800" text-anchor="start">Consolidate</text>
+<text x="336" y="156" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">recurring parts of</text>
+<text x="336" y="174" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">solutions become</text>
+<text x="336" y="192" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">named entries</text>
+<rect x="334" y="230" width="242" height="70" rx="8" fill="#141b24" stroke="#2f3a46" stroke-width="1.5"/>
+<text x="346" y="258" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">d_l9238e22e</text>
+<text x="346" y="282" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">= map(x * 3, input)</text>
+<rect x="610" y="96" width="270" height="230" rx="10" fill="#2a1f12" stroke="#f0a64b" stroke-width="2"/>
+<text x="626" y="126" font-size="17" fill="#f0a64b" font-weight="800" text-anchor="start">Reuse</text>
+<text x="626" y="156" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">new task: "keep the</text>
+<text x="626" y="174" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">tripled values</text>
+<text x="626" y="192" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">above 6"</text>
+<rect x="624" y="230" width="242" height="70" rx="8" fill="#141b24" stroke="#2f3a46" stroke-width="1.5"/>
+<text x="636" y="258" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">filter(x &gt; 6,</text>
+<text x="636" y="282" font-size="13" fill="#e6edf3" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">  d_l9238e22e(input))</text>
+<rect x="900" y="96" width="270" height="230" rx="10" fill="none" stroke="#8b95a1" stroke-width="2" stroke-dasharray="3 4"/>
+<text x="916" y="126" font-size="17" fill="#8b95a1" font-weight="800" text-anchor="start">Without it</text>
+<text x="916" y="156" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">a fresh REI with</text>
+<text x="916" y="174" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">no library, same</text>
+<text x="916" y="192" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">task and budget</text>
+<rect x="914" y="230" width="242" height="70" rx="8" fill="#141b24" stroke="#2f3a46" stroke-width="1.5"/>
+<text x="926" y="258" font-size="13.5" fill="#e6edf3" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">no answer</text>
+<text x="926" y="282" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">within the budget</text>
+<path d="M300,210 L318,210" fill="none" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#aht)"/>
+<path d="M590,210 L608,210" fill="none" stroke="#2dd4bf" stroke-width="1.6" marker-end="url(#aht)"/>
+<text x="30" y="360" font-size="13" fill="#a3adb8" font-weight="400" text-anchor="start">Entries are content-addressed (the name is a hash of the program), can call earlier entries by name, and are offered to every search stage.</text>
+<text x="30" y="388" font-size="12" fill="#7d8792" font-weight="400" text-anchor="start">One example for illustration, not evidence. Learning from its own solutions supplies few of the concepts REI lacks on the development tasks (see Results).</text>
+</svg>

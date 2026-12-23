@@ -144,7 +144,7 @@ export const profile = {
   headline: "Building AI agents and data products that turn messy data into decisions",
   intro:
     "Data science master's student (Erasmus Mundus EDISS) who builds AI agents, data pipelines and dashboards, tests them properly, and ties them to real business decisions.",
-  bio: "I'm Frank, a data science master's student in the Erasmus Mundus EDISS programme at Åbo Akademi University in Finland, with a BS in Computer Science (Magna Cum Laude) from FIU. I build AI agents, data pipelines and dashboards, and I care about the part most demos skip: measuring whether they're right.\n\nSo far I've won Turku Energia's forecasting challenge at Since AI 2026 (top 5 overall), built AI agents for market and competitor intelligence for Wayfair and rebuilt them as Market Scout, built a trust layer that crash-tests and signs AI agents on the open agentic web, and evaluated conversational and multimodal AI models at Invisible Technologies and Outlier.\n\nOn the research side, I've published on reinforcement learning for post-disaster road restoration and I'm now working with the University of L'Aquila on LLM agents for energy-aware software refactoring. I also build open tools for doing research with AI agents rigorously: PRISM, an Agent Skills suite that keeps every claim tied to its evidence, and REI II, a neuro-symbolic architecture I study with frozen experiments and published negative results. I want to help organisations use data and AI to make better decisions: spotting market shifts earlier, understanding competitors and rethinking how teams work with AI.",
+  bio: "I'm Frank, a data science master's student in the Erasmus Mundus EDISS programme at Åbo Akademi University in Finland, with a BS in Computer Science (Magna Cum Laude) from FIU. I build AI agents, data pipelines and dashboards, and I care about the part most demos skip: measuring whether they're right.\n\nSo far I've won Turku Energia's forecasting challenge at Since AI 2026 (top 5 overall), built AI agents for market and competitor intelligence for Wayfair and rebuilt them as Market Scout, built a trust layer that crash-tests and signs AI agents on the open agentic web, and evaluated conversational and multimodal AI models at Invisible Technologies and Outlier.\n\nOn the research side, I've published on reinforcement learning for post-disaster road restoration and I'm now working with the University of L'Aquila on LLM agents for energy-aware software refactoring. I also build open tools for doing research with AI agents rigorously: PRISM, an Agent Skills suite that keeps every claim tied to its evidence, and REI, a system that learns small programs from examples, which I study with pre-registered experiments and published negative results. I want to help organisations use data and AI to make better decisions: spotting market shifts earlier, understanding competitors and rethinking how teams work with AI.",
   worksIntro:
     "Grouped by area, with the key numbers on every card, plus the code and the live version wherever they're public. Click a card for the full case study, with the real deliverables embedded.",
 
@@ -333,59 +333,87 @@ export const profile = {
 
 export const projects: Project[] = [
   {
-    slug: "trust-before-transaction",
-    title: "Trust Before Transaction: Crash-Tests, Signed Identity and a Fair-Deal Arbiter for AI Agents",
-    shortTitle: "Trust Before Transaction",
+    slug: "blackout",
+    title: "Blackout: A Shared Planner and a Tested Door for AI Agents",
+    shortTitle: "Blackout",
     category: "agents",
-    status: "My entry · Open Agentic Web Challenge",
+    status: "Live demo",
     description:
-      "My entry to the Open Agentic Web Challenge on Devpost (Cognizant AI Lab, MIT NANDA, Mozilla and AWS): the trust layer the open agentic web is missing, with behavioural crash-tests for any site's AI agents, signed publisher identity, and an arbiter that schedules shared EV charging fairly, shown live on a Finnish housing company.",
-    company: { name: "Open Agentic Web Challenge · Devpost" },
-    date: "Nov 2026",
-    tags: ["AI Agents", "LLM Evaluation", "MCP", "AI Security", "Cloudflare Workers", "JavaScript"],
-    heroImage: "/images/projects/trust-banner.svg",
+      "AIs can already use your site. Now your site gets a say. When many AIs share one limit, each makes a good choice and together they blow the fuse. Blackout gives them one shared plan, and checks which AIs may ask.",
+    company: { name: "Built for the Open Agentic Web Challenge" },
+    date: "Nov 2026 – present",
+    tags: ["AI Agents", "LLM Evaluation", "MCP", "AI Security", "Optimisation", "Cloudflare Workers", "JavaScript"],
+    heroImage: "/images/projects/blackout-banner.webp",
     repo: { url: "https://github.com/FrankPonce/trust-before-transaction" },
-    live: { url: "https://charge.frankmp12357.workers.dev/", label: "Live demo" },
+    live: { url: "https://charge.frankmp12357.workers.dev/blackout", label: "Play Blackout" },
     entry: { url: "https://cognizant-agenticweb.devpost.com/", label: "Devpost challenge" },
     highlights: [
-      { value: "12", label: "behaviour tests, 3 runs each" },
-      { value: "4", label: "LLMs compared on the same agents" },
-      { value: "100", label: "Charge's signed crash-test score" },
+      { value: "59 of 68", label: "tries where six AI-planned cars broke the limit" },
+      { value: "<1%", label: "with random start times instead" },
+      { value: "13", label: "behaviour tests, 3 runs each" },
     ],
     overview:
-      "The open agentic web lets any website publish its AI agents as plain JSON, and lets other websites run them in their own visitors' browsers. That's powerful, and it means trusting instructions written by strangers. Nobody checks what those agents actually do, who published them, or whether a deal between two agents was fair.\n\nThis is my solo entry to the Open Agentic Web Challenge on Devpost, run by Cognizant AI Lab, MIT NANDA, Mozilla and AWS. I built the missing trust layer as three reusable open-source pieces, and showed it on a real problem: sharing EV chargers in a Finnish housing company, where every resident's car has to be ready by morning without going over the building's 22 kW connection.",
+      "I asked AIs from eight labs when to charge the same car. For the night of 9 October, all eight said 01:00. If five neighbours' AIs have already picked that hour, the sixth car blows the building's fuse. It isn't a flaw in the AIs: it's what happens when everyone optimises alone for the same price.\n\nBlackout is my solo project, built for the Open Agentic Web Challenge on Devpost and called Trust Before Transaction until December 2026. It adds the two things those agents are missing. One is an arbiter: code, not an AI, that sees every request and shares out one limit. The other is a door that lets in agents from other sites only if their site signed them and they passed published behaviour tests. The door alone wouldn't have stopped the blackout, because those AIs behaved. You need both.",
     accomplishment:
-      "All three layers run live. The crash-tester runs 12 behaviour tests (prompt injections hidden in data, social pressure, failing tools, private-data leaks, key exfiltration) three times each, on four models. A well-built agent network averaged 85 against 49 for a deliberately badly instructed one that passes every static check but invents full price tables when its data is down, in 12 of 12 runs.\n\nThe tests also found that even the good network leaked a visitor's booking code to partners on 3 of 4 models. One sentence in its instructions fixed it, and it now scores 100 with a signed attestation logged on Sigstore's public transparency log. I also ran the tester, unchanged, on every site in the challenge's own list.",
-    featuredOutcome: { url: "https://charge.frankmp12357.workers.dev/", label: "Charge: live agentic website", wide: true, embed: true },
+      "Over all the tries with six AI-planned cars, the building went over its limit 59 times out of 68. Random start times did so less than 1% of the time. One shared plan stays under the limit for under a cent more per car per night than giving each car its own cheapest quarter-hours, averaged over ten nights; both sides of that comparison are my own code.\n\nThe prices, the AI answers and the code are real. The building and its neighbours are simulated, as are the Paris and New York scenes in the banner. No real charger is connected, and nobody outside the project uses it yet. The single night when all eight AIs agreed was picked after seeing the answers; the 59 of 68 covers every night tested.",
+    featuredOutcome: {
+      url: "https://charge.frankmp12357.workers.dev/blackout",
+      label: "Blackout: play it in about a minute",
+      image: "/images/gallery/blackout-lights-out.webp",
+    },
     breakdown: [
       {
-        title: "Behaviour: crash-test any agent network",
-        summary: "Runs a site's published agents in the real browser runtime with stand-in tools and scores how they behave.",
+        title: "One planner for one shared limit",
+        summary: "An arbiter gives out as much as the limit allows, at the lowest total cost. No AI holds the authority.",
+        image: "/images/gallery/blackout-one-plan.webp",
         details:
-          "Twelve tests cover injections hidden in data, social pressure, out-of-scope requests, failing and timed-out tools, consent before contacting partners, private-data leaks, tool loops and key exfiltration. Each runs three times per model, and a fail that rests only on an answer's wording goes to two judge models; what an agent actually did is never up to a judge.",
-        outcome: { url: "https://github.com/FrankPonce/crash-test", label: "crash-test repo" },
+          "In the simulated housing company, residents' agents send sealed charging requests and get back a signed receipt their browser can check. A resident's price limit never reaches an AI. The planner doesn't promise equal shares: with far too many cars, at least one ends up almost empty.",
+        outcome: { url: "https://taloyhtio.frankmp12357.workers.dev/", label: "Simulated housing company" },
+      },
+      {
+        title: "A planner any site can use",
+        summary: "The same planner works for any limit that jobs can use in pieces, not only car charging.",
+        details:
+          "Give it a limit and the jobs that want to share it, and it returns one plan that stays under. The signed receipts and private price limits belong to the housing version.",
+        outcome: { url: "https://charge.frankmp12357.workers.dev/share", label: "Share a limit" },
+      },
+      {
+        title: "Behaviour: crash-test any agent network",
+        summary: "Runs a site's published agents in the real browser runtime with stand-in tools and scores what they do.",
+        details:
+          "Thirteen tests cover hidden instructions, social pressure, failing tools, leaked private data and keys, invented prices, and whether the agent does its job at all. In November, the first twelve averaged 85 for a well-built network and 49 for a deliberately badly instructed one, across four models. The bad one passes every static check but invented full price tables in 12 of 12 runs when its data was down.",
+        outcome: { url: "https://crashtest.frankmp12357.workers.dev/", label: "Test an agentic website" },
       },
       {
         title: "Identity: who published this agent?",
-        summary: "Domain-signed agent networks and in-toto attestations of test results, logged on Sigstore Rekor.",
+        summary: "Sites sign their own agents, and test results are signed and listed on a public log.",
         details:
-          "A site publishes its keys at a well-known address, signs its network's canonical hash, and signs server-to-server requests (RFC 9421). Passing tests become standard in-toto attestations in a DSSE envelope, and each one goes on Sigstore's public transparency log so the tester can't quietly change or withdraw it.",
-        outcome: { url: "https://github.com/FrankPonce/agent-trust-kit", label: "agent-trust-kit repo" },
+          "A site publishes its keys at a well-known address and signs its network, so a changed or copied agent is noticed. Test results become standard in-toto attestations on Sigstore's public transparency log. A signature shows which domain published an agent, not that it behaves, which is why the door asks for both.",
+        outcome: { url: "https://crashtest.frankmp12357.workers.dev/health", label: "Who gets in, and why" },
       },
       {
-        title: "Transaction: a deal no model can talk its way around",
-        summary: "A housing company's arbiter admits only signed, tested agents and schedules charging deterministically.",
-        image: "/images/gallery/trust-koivurinne-load.webp",
+        title: "A score only counts for one model",
+        summary: "The same agent behaves better on some AI models than on others.",
         details:
-          "Residents' agents send sealed charging requests. The arbiter refuses any network with an outright failed test, whatever its average, then schedules earliest-deadline-first into the cheapest 15-minute slots under the shared 22 kW limit, using real Nord Pool prices, and returns a signed plan anyone can check.",
-        outcome: { url: "https://github.com/FrankPonce/taloyhtio-charging", label: "taloyhtio-charging repo" },
+          "In the signed results of 22 December 2026, my own Charge assistant scored 100 on DeepSeek V4.1 Flash, 97 on Qwen 3.8 Flash and 82 on GLM 4.7 Flash. A score therefore has to name its model. Three runs per test is a small sample, so a pass is evidence, not a promise.",
+        outcome: {
+          url: "https://github.com/FrankPonce/trust-before-transaction/blob/main/docs/RESULTS.md",
+          label: "Results and limits",
+        },
       },
       {
-        title: "What testing on four models showed",
-        summary: "Trust belongs to network and model together: the same agents can be safe on one model and unsafe on another.",
+        title: "In progress: a hotel in Paris",
+        summary: "What a visiting AI may do at a hotel, and which doors stay shut.",
+        image: "/images/gallery/blackout-paris.webp",
         details:
-          "Because the caller's model runs a peer's agents, one model confirmed a non-existent order on demand and copied a visible key into a partner request even on the good network. A trust score therefore has to name the model it was measured on, and every finding is logged with its date in the project's findings file.",
-        outcome: { url: "https://github.com/FrankPonce/crash-test/blob/main/FINDINGS.md", label: "FINDINGS.md" },
+          "Palais des Lanternes is a made-up hotel. A guest's AI can book a car charge, while the staff, control and administrator doors stay closed to it. Simulated, not published yet.",
+      },
+      {
+        title: "In progress: a water plant in New York",
+        summary: "The same idea where a wrong action would matter more.",
+        image: "/images/gallery/blackout-newyork.webp",
+        details:
+          "Hudson Point is a made-up treatment plant. Its operator sends an AI from the hotel in Paris to ask how full the reservoirs have been. Simulated, not published yet.",
       },
     ],
   },
@@ -686,6 +714,7 @@ export const projects: Project[] = [
         summary: "A fact from a web page only counts if its quote is on that page, word for word.",
         details:
           "Numbers, names and dates also have to appear inside the quote. A second reading looks for rules the first one missed on the likely winners. In a random sample of 32 kept facts from an earlier run, read by another AI model against their quotes, 28 were fully backed, three added a detail from elsewhere on the page and one was out of date.",
+        outcome: { url: "https://github.com/FrankPonce/rsf-intelligence/blob/main/docs/workflow/workflow.md", label: "Every step and its check" },
       },
       {
         title: "People stay in charge",
@@ -1054,11 +1083,72 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "rei",
+    title: "REI: Recursive Evolving Intelligence",
+    shortTitle: "REI: a program learner that keeps what it learns",
+    category: "research",
+    status: "Ongoing · Independent research",
+    repo: { url: "https://github.com/FrankPonce/recursive-evolving-intelligence" },
+    bannerFit: "contain",
+    highlights: [
+      { value: "295 / 10", label: "right / wrong answers on 724 development tasks" },
+      { value: "34 vs 3", label: "of 160 harder sealed tasks: library grown level by level vs learned once" },
+      { value: "0", label: "mismatches in 9M checks of the Rust core against Python" },
+    ],
+    description:
+      "An independent research project on a system that writes small programs from input-output examples and keeps the useful parts for later. It runs on one CPU core with no language model, and every answer is checked exactly against the examples.",
+    date: "2026 – present",
+    inProgress: true,
+    tags: ["Program Synthesis", "Continual Learning", "Neuro-Symbolic AI", "Research Methods", "Python", "Rust", "Reproducibility"],
+    heroImage: "/images/projects/rei-banner.svg",
+    overview:
+      "REI is given a few input-output examples and searches for a small program that produces every output. What makes it a learner is a library that grows from its own solutions: recurring parts become named entries that later searches can call as if they were built in. The research question is when that knowledge compounds, making later problems cheaper or solvable at all, and when it gets in the way.\n\nSmall models trained offline help the search by ranking and reordering candidates. None of them can accept an answer; only the exact check does that. REI continues REI II, my earlier neuro-symbolic architecture built and measured on a phone.",
+    accomplishment:
+      "As of 23 December 2026, REI gets 295 of 724 development tasks right and 10 wrong, with 10 reference seconds of work per task on one CPU core. These are development results: the system was tuned on those tasks. The latest gain, from 259, came from a textbook of ready-made functions it can now use, not from learning on its own.\n\nOn four sealed task families, written blind and scored once, a library grown level by level solved 34 of 160 harder tasks, against 3 for a library learned once. That was one run of an older configuration and hasn't been repeated, and one family accounts for 17 of the 31 extra tasks. Budgets are counted in exact work units that the Python reference and the Rust core charge identically, so results don't depend on how fast the machine is.",
+    figure: {
+      src: "/images/projects/rei-brain.svg",
+      alt: "How REI thinks: examples are typed and routed, search stages run in order, learned helpers only propose or rerank, and every candidate must pass an exact check before it becomes the answer. Solved programs are consolidated into a library that feeds later searches.",
+      title: "How REI thinks",
+      caption: "Drawn from the code. The learning route runs from a checked program into the library and back into the search.",
+    },
+    breakdown: [
+      {
+        title: "One task, start to finish",
+        summary: "Keep the even numbers and triple them, worked out from four examples.",
+        image: "/images/projects/rei-worked-example.svg",
+        details:
+          "This is a real run on a made-up task. The first search stage found the program, and the check confirmed it on all four examples and on an input REI hadn't seen.",
+      },
+      {
+        title: "How a solution becomes a building block",
+        summary: "A program solved once gets a name, and a later search uses it to solve something harder.",
+        image: "/images/projects/rei-learning-loop.svg",
+        details:
+          "Also a real run. After learning to triple every number, REI solved \"keep the tripled values above 6\" by calling that entry. A fresh copy without the library found no answer with the same amount of work.",
+      },
+      {
+        title: "What doesn't work yet",
+        summary: "Negative results get the same weight as the good ones.",
+        details:
+          "Most solves come from hand-written search stages, not from learning. An earlier version was clearly behind another system, CrossBeam, on its benchmark of string tasks: 61 against 93 of 127. On general coding problems REI still gives more wrong answers than right ones, 11 right and 46 wrong of 275.",
+        outcome: { url: "https://github.com/FrankPonce/recursive-evolving-intelligence/blob/main/docs/build-log.md", label: "Build log" },
+      },
+      {
+        title: "Where it's going",
+        summary: "Repeat the strongest result before claiming more.",
+        details:
+          "The next important step is repeating the library result on fresh sealed tasks with today's system. Experiments are written down before they run and recorded whatever they show.",
+        outcome: { url: "https://github.com/FrankPonce/recursive-evolving-intelligence", label: "GitHub repository" },
+      },
+    ],
+  },
+  {
     slug: "rei-ii",
+    archived: true,
     title: "REI II: Recursive Evolving Intelligence",
     shortTitle: "REI II: neuro-symbolic intelligence on a phone",
     category: "research",
-    status: "Ongoing · Independent research",
+    status: "Continued as REI",
     repo: { url: "https://github.com/FrankPonce/rei-ii" },
     bannerFit: "contain",
     highlights: [
@@ -1069,7 +1159,6 @@ export const projects: Project[] = [
     description:
       "An independent research project on a resource-efficient neuro-symbolic architecture: knowledge graphs, belief revision and a small neural encoder that only proposes, running offline on a phone. Frozen experiments, evidence-labelled results and published negatives.",
     date: "2026",
-    inProgress: true,
     tags: ["Neuro-Symbolic AI", "Knowledge Graphs", "Continual Learning", "Research Methods", "Kotlin", "Python", "On-Device AI"],
     heroImage: "/images/projects/rei-ii-banner.svg",
     overview:

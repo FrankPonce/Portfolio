@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="t d" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">REI, Recursive Evolving Intelligence</title><desc id="d">Banner: REI, Recursive Evolving Intelligence. A program-synthesis learner that keeps what it learns, measured with pre-registered experiments and published negatives. On the right, a real program REI found: filter(x greater than 6) applied to d_l9238e22e of the input, where d_l9238e22e is a library entry REI had learned earlier, map(x times 3) over the input.</desc>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#a3adb8"/></marker><marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker><marker id="ahv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b69cff"/></marker><marker id="ahs" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f0a64b"/></marker></defs>
+<rect x="0" y="0" width="1200" height="300" rx="18" fill="#0f141b" stroke="#2f3a46"/>
+<text x="60" y="128" font-size="84" fill="#e6edf3" font-weight="800" text-anchor="start">REI</text>
+<text x="64" y="170" font-size="26" fill="#f0a64b" font-weight="600" text-anchor="start">Recursive Evolving Intelligence</text>
+<text x="64" y="212" font-size="17" fill="#a3adb8" font-weight="400" text-anchor="start">A program-synthesis learner that keeps what it learns,</text>
+<text x="64" y="236" font-size="17" fill="#a3adb8" font-weight="400" text-anchor="start">measured with pre-registered experiments and published negatives.</text>
+<line x1="790" y1="78" x2="690" y2="126" stroke="#2f3a46" stroke-width="2"/>
+<line x1="790" y1="78" x2="890" y2="126" stroke="#2f3a46" stroke-width="2"/>
+<line x1="690" y1="158" x2="650" y2="198" stroke="#2f3a46" stroke-width="2"/>
+<line x1="690" y1="158" x2="730" y2="198" stroke="#2f3a46" stroke-width="2"/>
+<line x1="890" y1="158" x2="890" y2="198" stroke="#2f3a46" stroke-width="2"/>
+<rect x="751.2" y="46" width="77.6" height="32" rx="16" fill="#141b24" stroke="#f0a64b" stroke-width="2"/>
+<text x="790" y="67" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">filter</text>
+<rect x="655.5" y="126" width="69.0" height="32" rx="16" fill="#141b24" stroke="#7d8792" stroke-width="2"/>
+<text x="690" y="147" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">x &gt; 6</text>
+<rect x="630.0" y="198" width="40" height="32" rx="16" fill="#141b24" stroke="#7d8792" stroke-width="2"/>
+<text x="650" y="219" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">x</text>
+<rect x="710.0" y="198" width="40" height="32" rx="16" fill="#141b24" stroke="#7d8792" stroke-width="2"/>
+<text x="730" y="219" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">6</text>
+<rect x="829.7" y="126" width="120.6" height="32" rx="16" fill="#0f2a27" stroke="#2dd4bf" stroke-width="2"/>
+<text x="890" y="147" font-size="14" fill="#e6edf3" font-weight="700" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">d_l9238e22e</text>
+<rect x="855.5" y="198" width="69.0" height="32" rx="16" fill="#141b24" stroke="#7d8792" stroke-width="2"/>
+<text x="890" y="219" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">input</text>
+<path d="M958,142 C1000,142 1010,96 1050,96" fill="none" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="996" y="40" width="186" height="210" rx="16" fill="none" stroke="#2dd4bf" stroke-dasharray="5 4" stroke-width="1.6"/>
+<text x="1089" y="32" font-size="12.5" fill="#2dd4bf" font-weight="700" text-anchor="middle">learned earlier</text>
+<line x1="1089" y1="112" x2="1050" y2="154" stroke="#2f3a46" stroke-width="2"/>
+<line x1="1089" y1="112" x2="1140" y2="154" stroke="#2f3a46" stroke-width="2"/>
+<rect x="1063.1" y="80" width="51.8" height="32" rx="16" fill="#141b24" stroke="#2dd4bf" stroke-width="2"/>
+<text x="1089" y="101" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">map</text>
+<rect x="1015.0" y="154" width="70" height="32" rx="16" fill="#141b24" stroke="#7d8792" stroke-width="2"/>
+<text x="1050" y="175" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">x * 3</text>
+<rect x="1105.0" y="154" width="70" height="32" rx="16" fill="#141b24" stroke="#7d8792" stroke-width="2"/>
+<text x="1140" y="175" font-size="14" fill="#e6edf3" font-weight="400" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace">input</text>
+<text x="790" y="268" font-size="12.5" fill="#a3adb8" font-weight="400" text-anchor="middle">a program REI found by calling a piece it had learned</text>
+</svg>
