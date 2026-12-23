@@ -179,7 +179,7 @@ export const profile = {
       subtitle: "Externship via Extern · In progress",
       logo: "/images/logos/rsf.webp",
       description:
-        "Benchmarking the foundation against similar nonprofits and building RSF Intelligence, an AI workspace that finds funders, checks the evidence and drafts the outreach.",
+        "Benchmarking the foundation against similar nonprofits and building RSF Intelligence, an AI workspace that finds funders, donors and other support, checks the evidence and drafts the outreach.",
     },
     {
       title: "Wayfair: AI agents for category intelligence",
@@ -619,20 +619,26 @@ export const projects: Project[] = [
     repo: { url: "https://github.com/FrankPonce/rsf-intelligence" },
     live: { url: "https://rsf-intelligence.vercel.app/login#7a5b3ae2f3af963e54d2cede", label: "Live app" },
     highlights: [
-      { value: "15,444", label: "tax returns read in one research run" },
-      { value: "74", label: "funders investigated one by one" },
-      { value: "344", label: "AI claims rejected by code for lack of evidence" },
+      { value: "15,435", label: "tax returns read to see who gives" },
+      { value: "788 → 61", label: "offers of money and help read, then put forward" },
+      { value: "674", label: "AI claims rejected by code for lack of evidence" },
     ],
     description:
-      "A workspace that tells a small foundation who to approach next, through whom and on what evidence. AI reads tax returns and funder websites, code checks every quote, and a person decides.",
+      "A workspace that tells a small foundation who to approach next, through whom and on what evidence. AI reads tax returns, funder websites and local news, code checks every quote, and a person decides.",
     company: { name: "Reggie Stephens Foundation", logo: "/images/logos/rsf.webp" },
     date: "Dec 2026",
     tags: ["AI Agents", "Nonprofit Fundraising", "Evidence Checking", "TypeScript", "Next.js", "Postgres", "MapLibre"],
     heroImage: "/images/projects/rsf-banner.webp",
     overview:
-      "A small foundation has no time to read hundreds of funder websites, and a spreadsheet doesn't say who to call on Monday. I'm building RSF Intelligence during my AI strategy consulting externship with the Reggie Stephens Foundation, which creates opportunities for young people, to answer one question: who should we approach next, through whom, for what, and on what evidence?\n\nIt finds funders, reads their tax returns and websites, works out whether the foundation qualifies, looks for someone it already knows there, and drafts the email. Nothing is sent automatically: drafts open in the user's own mail app.",
+      "A small foundation has no time to read hundreds of funder websites, and a spreadsheet doesn't say who to call on Monday. I'm building RSF Intelligence during my AI strategy consulting externship with the Reggie Stephens Foundation, which creates opportunities for young people, to answer one question: who should we approach next, through whom, for what, and on what evidence?\n\nIt finds funders and individual donors, works out whether the foundation qualifies, looks for someone it already knows there, and drafts the email. It also looks past grants, at city money, event sponsors, business deals and free help, and can start from a problem and compare the ways to solve it. Nothing is sent automatically: drafts open in the user's own mail app.",
     accomplishment:
-      "In the research run of 22 December 2026 it looked at 18,058 California grantmakers, read 15,444 tax returns and found 616 that give in Santa Cruz or Monterey County. It then investigated 74 funders over 645 web pages, and settled or gave a next step to 109 of 140 open eligibility rules, leaving 31 for a person to ask about.\n\nThese are research leads, not confirmed grants: nobody at a funder has verified them yet. The screenshots here use fictional funders and people.",
+      "In the research of 22 and 23 December 2026 it looked at 18,058 California grantmakers, read 15,435 tax returns and found 616 that give in Santa Cruz or Monterey County. It investigated 74 funders one by one, and settled or gave a next step to 142 of 167 open eligibility rules, leaving 25 for a person to ask about. The app has 335 automated tests.\n\nI also tested it blind, on lists of real openings it hadn't been given. On the harder list it put forward 11 of 33 the first time, so it still misses plenty. These are research leads, not confirmed grants: nobody at a funder has verified them yet. The screenshots here use fictional funders and people.",
+    figure: {
+      src: "/images/projects/rsf-workflow.svg",
+      alt: "How RSF Intelligence works: 30 connected steps, from finding who gives, to testing every idea, to an email a person sends.",
+      title: "How it works",
+      caption: "AI reads and proposes. Code checks, counts and decides. A person sends.",
+    },
     breakdown: [
       {
         title: "Starting with the fundraising landscape",
@@ -655,11 +661,25 @@ export const projects: Project[] = [
           "Every funder it reads gets an answer: already knows the foundation, a way in, or a cold start. Documented links are drawn differently from possible ones. All names in the screenshot are fictional.",
       },
       {
-        title: "Ideas with a reason to call",
-        summary: "What the foundation could do for each funder, scored from 0 to 100, with who to contact and what to do first.",
+        title: "Ideas that have to survive",
+        summary: "Three things to start with, each from a different place and each with what to do first.",
         image: "/images/gallery/rsf-ideas.webp",
         details:
-          "It looks for public reasons to call, such as an anniversary, and drops ideas that the funder's own rules or the hours of work don't support. The score is an order to look at things in, not a chance of success. Everyone in the screenshot is fictional.",
+          "It thinks up ideas freely, turns the best into small plans, and drops what the funder's own rules or the hours of work don't support. A different AI model then tries to prove each survivor wrong: 125 ideas were suggested and 59 held up. When staff rate ideas, similar ones move up or down, and the card says why.",
+      },
+      {
+        title: "Money and help beyond grants",
+        summary: "Start from a need, and compare the ways to meet it by cost, hours and how long the help lasts.",
+        image: "/images/gallery/rsf-resources.webp",
+        details:
+          "It covers city money, paid program work, sponsors, business deals, employee giving and free help. An offer needs its own words on the page, still has to be open, and has to be meant for a group like this one.",
+      },
+      {
+        title: "What local fundraisers really keep",
+        summary: "Golf days, dinners and runs compared by what was left after costs.",
+        image: "/images/gallery/rsf-events.webp",
+        details:
+          "The figures come from the tax returns of nonprofits nearby, so the foundation can judge an event before committing to it. It also priced 21 golf sponsor packages to compare with the foundation's own. The numbers in the screenshot are invented.",
       },
       {
         title: "AI reads, code checks",
